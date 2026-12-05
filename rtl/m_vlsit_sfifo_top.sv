@@ -63,7 +63,8 @@ module m_vlsit_sfifo_top #(
   output logic [PARA_SFIFO_DATA_W-1:0] o_rd_data,
   output logic                         o_empty,
   output logic                         o_empty_thr,
-  output logic                         o_underflow
+  output logic                         o_underflow,
+  output logic                         o_rd_blk
 );
 
   // Interconnect declarations
@@ -119,6 +120,7 @@ module m_vlsit_sfifo_top #(
     .o_empty         (o_empty),
     .o_empty_thr     (o_empty_thr),
     .o_underflow     (o_underflow),
+    .o_rd_blk        (o_rd_blk),
     .o_rd_ptr        (w_rd_ptr),
     .o_ack_rd        (w_ack_rd),
     .o_mem_rd_addr   (w_mem_rd_addr)

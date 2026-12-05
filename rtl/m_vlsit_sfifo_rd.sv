@@ -48,6 +48,7 @@ module m_vlsit_sfifo_rd #(
   output logic                         o_empty,
   output logic                         o_empty_thr,
   output logic                         o_underflow,
+  output logic                         o_rd_blk,
 
   // Software reset handshake with the write side
   input  wire                          i_req_wr,
@@ -216,6 +217,7 @@ module m_vlsit_sfifo_rd #(
   // gate; while blocked both are 1 (an empty FIFO has occupancy 0).
   assign o_empty       = w_rd_blk | reg_empty;
   assign o_empty_thr   = w_rd_blk | reg_empty_thr;
+  assign o_rd_blk      = w_rd_blk;
   assign o_underflow   = reg_underflow;
   assign o_ack_rd      = reg_ack_rd;
   assign o_rd_ptr      = reg_rptr;

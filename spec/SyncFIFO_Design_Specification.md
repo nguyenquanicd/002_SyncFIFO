@@ -267,6 +267,7 @@ Port names follow the default naming rule (DEC-001). Widths use `LPARA_*` of Sec
 | o_empty | Output | 1 | FIFO has no word visible to the read side; also 1 while reads are blocked by the software reset | CLK-RD | Level (flag: flop output ORed with the block term) | 1 | Changes at a rising edge of i_clk_rd, except that the block term follows the request of the write side with no clock delay | All |
 | o_empty_thr | Output | 1 | Occupancy in the read view is at or below i_empty_thr; while reads are blocked it is 1 | CLK-RD | Level (flag: flop output, selected by the block term) | 1 | As o_empty | All |
 | o_underflow | Output | 1 | A read was requested while the FIFO was empty and was dropped | CLK-RD | Pulse (1 read-clock cycle, flop output, not sticky) | 0 | 1 in the cycle after the rejected request | All |
+| o_rd_blk | Output | 1 | Read side blocked by the software reset: 1 while the visible reset request is 1 or the read reset FSM is not in RUN; it is the term that forces o_empty and o_empty_thr to 1. Added for a consumer that holds read-ahead entries and must discard them when the FIFO is flushed (AES-GCM accelerator, its DEC-053); every other user leaves it open | CLK-RD | Level (combinational: the request term ORed with the state decode of the read reset FSM, no new logic) | 0 | 0 in normal operation | All |
 
 **Signal-type legend** (the column "Signal type" of every table)
 
