@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "status": "reviewed_full",
+  "campaign_id": "sfifo-verilator-full",
+  "host": {
+    "os": "Windows",
+    "ram_total_bytes": null,
+    "ram_available_bytes": null,
+    "ram_status": "not_measured",
+    "ram_measurement_reason": "CIM query denied. Measure using host or tool-native instrumentation before resource review.",
+    "disk_path_or_volume": "C:",
+    "disk_free_bytes": 11193032704,
+    "disk_status": "measured",
+    "measurement_method": "Get-PSDrive C during G0 inventory. Refresh before admission."
+  },
+  "limits": {
+    "reserved_host_ram_bytes": null,
+    "simulation_ram_budget_bytes": null,
+    "max_concurrent_jobs": 1,
+    "disk_stop_free_bytes": 2147483648,
+    "expected_max_run_output_bytes": 268435456,
+    "output_estimation_method": "Pilot-based estimate per job, 1 job at a time, bounded wave windows, 60 second simulation timeout, 600 second build timeout and disk admission before every launch."
+  },
+  "waveform_policy": {
+    "default_capture": "only_when_required_by_test_or_review",
+    "planned_signal_scope": "Clock/reset, interface, handshake, flags, pulses, and scoped pointer/state probes",
+    "planned_time_windows": "Bounded scenario windows listed in verification_plan.md section 6.3",
+    "failure_diagnostic": "Re-run same tuple and seed with targeted capture, retain original"
+  },
+  "compression": {
+    "method": "VCD for the pilot. The installed C++ toolchain lacks lz4.h needed by the FST runtime.",
+    "round_trip_hash_required": true
+  },
+  "review": {
+    "reviewer": "Nguyễn Quân",
+    "decision": "approved",
+    "record": "docs/00_plan/signoff.md"
+  }
+}

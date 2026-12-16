@@ -1,0 +1,2 @@
+# Keep testcase bytes identical to the SHA-256 values in the confirmation reports.
+*.vec -text whitespace=cr-at-eol

@@ -1,0 +1,54 @@
+spec_test,test,configuration,type,tier,seeds,simulation_timeout_s,readable_checkpoints
+TEST-001,t_001_hw_reset_base,CFG-BASE,combined,full,1,60,Reset values; no pre-release transfer; both FSMs RUN; stale data discarded; new word read in order.
+TEST-002,t_002_scoreboard_base,CFG-BASE,combined,smoke,1;17;101,60,Accepted write; accepted read; ordered data; stable rejected-side pointer; visible head; coincident transfer; legal wrap; full capacity.
+TEST-002,t_002_scoreboard_retime,CFG-RETIME,combined,nightly,1;17;101,60,Accepted write; accepted read; ordered data; stable rejected-side pointer; visible head; coincident transfer; legal wrap; full capacity.
+TEST-002,t_002_scoreboard_macro,CFG-MACRO,combined,nightly,1;17;101,60,Accepted write; accepted read; ordered data; stable rejected-side pointer; visible head; coincident transfer; legal wrap; full capacity.
+TEST-002,t_002_scoreboard_odd,CFG-ODD,combined,nightly,1;17;101,60,Accepted write; accepted read; ordered data; stable rejected-side pointer; visible head; coincident transfer; legal wrap; full capacity.
+TEST-002,t_002_scoreboard_min,CFG-MIN,combined,nightly,1;17;101,60,Accepted write; accepted read; ordered data; stable rejected-side pointer; visible head; coincident transfer; legal wrap; full capacity.
+TEST-003,t_003_overflow_base,CFG-BASE,directed,full,1,60,Exact capacity; full after last write; overflow per rejected edge; blocked write preserves state; full release and ordered drain.
+TEST-003,t_003_overflow_retime,CFG-RETIME,directed,full,1,60,Exact capacity; full after last write; overflow per rejected edge; blocked write preserves state; full release and ordered drain.
+TEST-003,t_003_overflow_macro,CFG-MACRO,directed,full,1,60,Exact capacity; full after last write; overflow per rejected edge; blocked write preserves state; full release and ordered drain.
+TEST-003,t_003_overflow_odd,CFG-ODD,directed,full,1,60,Exact capacity; full after last write; overflow per rejected edge; blocked write preserves state; full release and ordered drain.
+TEST-003,t_003_overflow_min,CFG-MIN,directed,full,1,60,Exact capacity; full after last write; overflow per rejected edge; blocked write preserves state; full release and ordered drain.
+TEST-004,t_004_underflow_base,CFG-BASE,directed,full,1,60,Empty at zero occupancy; underflow per rejected edge; rejected read preserves state; empty release; empty after last read.
+TEST-004,t_004_underflow_retime,CFG-RETIME,directed,full,1,60,Empty at zero occupancy; underflow per rejected edge; rejected read preserves state; empty release; empty after last read.
+TEST-004,t_004_underflow_macro,CFG-MACRO,directed,full,1,60,Empty at zero occupancy; underflow per rejected edge; rejected read preserves state; empty release; empty after last read.
+TEST-004,t_004_underflow_odd,CFG-ODD,directed,full,1,60,Empty at zero occupancy; underflow per rejected edge; rejected read preserves state; empty release; empty after last read.
+TEST-004,t_004_underflow_min,CFG-MIN,directed,full,1,60,Empty at zero occupancy; underflow per rejected edge; rejected read preserves state; empty release; empty after last read.
+TEST-005,t_005_threshold_base,CFG-BASE,combined,full,1;17;101,60,Full threshold comparator; empty threshold comparator; zero and DEPTH thresholds; full and empty boundaries; legal addresses on wrap.
+TEST-005,t_005_threshold_odd,CFG-ODD,combined,full,1;17;101,60,Full threshold comparator; empty threshold comparator; zero and DEPTH thresholds; full and empty boundaries; legal addresses on wrap.
+TEST-006,t_006_retime_base,CFG-BASE,combined,full,1,60,Empty fall at edge 1 or 2; full fall at edge 1 or 2; coincident edge excluded; correct first word; exact local boundaries.
+TEST-006,t_006_retime_retime,CFG-RETIME,combined,full,1,60,Empty fall at edge 1 or 2; full fall at edge 1 or 2; coincident edge excluded; correct first word; exact local boundaries.
+TEST-007,t_007_stream_base,CFG-BASE,combined,full,1,60,One write per eligible edge; one read per eligible edge; no post-start bubbles at qualifying depth; exact boundary flags; data order.
+TEST-007,t_007_stream_retime,CFG-RETIME,combined,full,1,60,One write per eligible edge; one read per eligible edge; no post-start bubbles at qualifying depth; exact boundary flags; data order.
+TEST-008,t_008_wrap_base,CFG-BASE,combined,full,1;17;101,60,Write wrap; read wrap; addresses in range; data order after wrap; full and empty at true capacity boundaries.
+TEST-008,t_008_wrap_retime,CFG-RETIME,combined,full,1;17;101,60,Write wrap; read wrap; addresses in range; data order after wrap; full and empty at true capacity boundaries.
+TEST-008,t_008_wrap_macro,CFG-MACRO,combined,full,1;17;101,60,Write wrap; read wrap; addresses in range; data order after wrap; full and empty at true capacity boundaries.
+TEST-008,t_008_wrap_odd,CFG-ODD,combined,full,1;17;101,60,Write wrap; read wrap; addresses in range; data order after wrap; full and empty at true capacity boundaries.
+TEST-008,t_008_wrap_min,CFG-MIN,combined,full,1;17;101,60,Write wrap; read wrap; addresses in range; data order after wrap; full and empty at true capacity boundaries.
+TEST-009,t_009_flush_base,CFG-BASE,combined,nightly,1,60,Immediate write block; read block and o_rd_blk; request and acknowledge visibility; read-first clear and release; busy timing; no blocked pulses; no stale data.
+TEST-009,t_009_flush_retime,CFG-RETIME,combined,nightly,1,60,Immediate write block; read block and o_rd_blk; request and acknowledge visibility; read-first clear and release; busy timing; no blocked pulses; no stale data.
+TEST-010,t_010_reset_priority_base,CFG-BASE,combined,nightly,1,60,Pulse latched at full; second pulse serviced after RUN; HOLD persists while low; reset priority and both FSMs RUN; no old payload; new transfers checked.
+TEST-010,t_010_reset_priority_retime,CFG-RETIME,combined,smoke,1,60,Pulse latched at full; second pulse serviced after RUN; HOLD persists while low; reset priority and both FSMs RUN; no old payload; new transfers checked.
+TEST-010,t_010_reset_priority_macro,CFG-MACRO,combined,nightly,1,60,Pulse latched at full; second pulse serviced after RUN; HOLD persists while low; reset priority and both FSMs RUN; no old payload; new transfers checked.
+TEST-010,t_010_reset_priority_odd,CFG-ODD,combined,nightly,1,60,Pulse latched at full; second pulse serviced after RUN; HOLD persists while low; reset priority and both FSMs RUN; no old payload; new transfers checked.
+TEST-010,t_010_reset_priority_min,CFG-MIN,combined,nightly,1,60,Pulse latched at full; second pulse serviced after RUN; HOLD persists while low; reset priority and both FSMs RUN; no old payload; new transfers checked.
+TEST-011,t_011_clock_ratios_base,CFG-BASE,combined,nightly,1;17;101,60,Coincident writes and reads; write-first and read-first edges; synchronous independent release; no lost or duplicate data; correct ordering.
+TEST-011,t_011_clock_ratios_retime,CFG-RETIME,combined,nightly,1;17;101,60,Coincident writes and reads; write-first and read-first edges; synchronous independent release; no lost or duplicate data; correct ordering.
+TEST-011,t_011_clock_ratios_macro,CFG-MACRO,combined,nightly,1;17;101,60,Coincident writes and reads; write-first and read-first edges; synchronous independent release; no lost or duplicate data; correct ordering.
+TEST-011,t_011_clock_ratios_odd,CFG-ODD,combined,nightly,1;17;101,60,Coincident writes and reads; write-first and read-first edges; synchronous independent release; no lost or duplicate data; correct ordering.
+TEST-011,t_011_clock_ratios_min,CFG-MIN,combined,nightly,1;17;101,60,Coincident writes and reads; write-first and read-first edges; synchronous independent release; no lost or duplicate data; correct ordering.
+TEST-012,t_012_macro_compare_macro,CFG-MACRO,combined,smoke,1,60,Macro branch elaborated; flag timing equal; pulse timing equal; valid data equal and ordered; hardware/software flush parity; memory boundary and wrap.
+TEST-013,t_013_param_sweep_min,CFG-MIN,combined,full,1,60,Legal elaboration; exact width; accepted writes; valid reads and ordered data; full and empty boundary at selected depth.
+TEST-013,t_013_param_sweep_odd,CFG-ODD,combined,full,1,60,Legal elaboration; exact width; accepted writes; valid reads and ordered data; full and empty boundary at selected depth.
+TEST-014,t_014_structural_base,CFG-BASE,directed,full,1,600,Port set and widths; permitted flag logic; registered memory output; hierarchy and coding rules; timed paths and absence of prohibited cells; wrapper-only SRAM.
+TEST-014,t_014_structural_retime,CFG-RETIME,directed,full,1,600,Port set and widths; permitted flag logic; registered memory output; hierarchy and coding rules; timed paths and absence of prohibited cells; wrapper-only SRAM.
+TEST-014,t_014_structural_macro,CFG-MACRO,directed,full,1,600,Port set and widths; permitted flag logic; registered memory output; hierarchy and coding rules; timed paths and absence of prohibited cells; wrapper-only SRAM.
+TEST-014,t_014_structural_odd,CFG-ODD,directed,full,1,600,Port set and widths; permitted flag logic; registered memory output; hierarchy and coding rules; timed paths and absence of prohibited cells; wrapper-only SRAM.
+TEST-014,t_014_structural_min,CFG-MIN,directed,full,1,600,Port set and widths; permitted flag logic; registered memory output; hierarchy and coding rules; timed paths and absence of prohibited cells; wrapper-only SRAM.
+TEST-015,t_015_sta_base,CFG-BASE,directed,full,1,600,Related clocks declared; no clock-group or false-path exception; pointer path checked both ways; request path timed; acknowledge path timed; approved scenario slack.
+TEST-015,t_015_sta_retime,CFG-RETIME,directed,full,1,600,Related clocks declared; no clock-group or false-path exception; pointer path checked both ways; request path timed; acknowledge path timed; approved scenario slack.
+TEST-016,t_016_wave_sources_base,CFG-BASE,directed,full,1,600,Image inventory; JSON inventory; ID mapping; regeneration succeeds; canonical source/content matches for all 15 waveforms.
+TEST-017,t_017_regression_base,CFG-BASE,combined,full,1;17;101,60,All planned jobs ran; data order maintained; no loss or duplicates; boundary flags consistent; depth and wrap reached; final model queue empty.
+TEST-017,t_017_regression_retime,CFG-RETIME,combined,full,1;17;101,60,All planned jobs ran; data order maintained; no loss or duplicates; boundary flags consistent; depth and wrap reached; final model queue empty.
+ADD-001,t_018_pulse_faults_base,CFG-BASE,fault_injection,nightly,1,60,Overflow asserted and cleared; underflow asserted and cleared; reject does not store/pop; both pointers preserve local state; each representative pulse/acceptance mutant is rejected.

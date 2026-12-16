@@ -1,0 +1,2 @@
+# Retain the handwritten Verilator entrypoint; generated C++ stays ignored.
+!sfifo_main.cpp

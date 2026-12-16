@@ -1,0 +1,348 @@
+{
+  "commit": "f131fba",
+  "scope": "BUG-002 REQ/PTR fail-before and targeted pass-after",
+  "runs": [
+    {
+      "run_id": "bug002_reqptr_after_BASE_001",
+      "test": "TEST-001",
+      "configuration": "CFG-BASE",
+      "tuple": {
+        "depth": 8,
+        "width": 32,
+        "retime": 0,
+        "macro": 0
+      },
+      "seed": 1,
+      "result": "pass",
+      "vector": "tests/bug002_reqptr_vectors/bug002_reqptr_after_BASE_001.vec",
+      "vector_sha256": "31766a2081d4d5dfe972d3be0eca41d18528a8530fcac0f2fc4d6145147670dc",
+      "simulation_log_sha256": "6eb70e5a5c6e9dd5e0f0e76af6d9eed3562a73144d31d5147fadf7e105096cbb",
+      "rtl_sha256": "90f51660f5f17d9a60a47c64e501900644c22d788fca4293a68b4782e57a7d58",
+      "first_mismatch": null,
+      "repeat_bins": {}
+    },
+    {
+      "run_id": "bug002_reqptr_after_BASE_009",
+      "test": "TEST-009",
+      "configuration": "CFG-BASE",
+      "tuple": {
+        "depth": 8,
+        "width": 32,
+        "retime": 0,
+        "macro": 0
+      },
+      "seed": 1,
+      "result": "pass",
+      "vector": "tests/bug002_reqptr_vectors/bug002_reqptr_after_BASE_009.vec",
+      "vector_sha256": "ae76cc0fcbe354c80f3a8c4b066b481e73b47379ab1a435488dce5e27b591345",
+      "simulation_log_sha256": "0707cdbc312ad9c1eb67d502094efe08ec561d60543e1147447a2918f14a397a",
+      "rtl_sha256": "90f51660f5f17d9a60a47c64e501900644c22d788fca4293a68b4782e57a7d58",
+      "first_mismatch": null,
+      "repeat_bins": {}
+    },
+    {
+      "run_id": "bug002_reqptr_after_BASE_010",
+      "test": "TEST-010",
+      "configuration": "CFG-BASE",
+      "tuple": {
+        "depth": 8,
+        "width": 32,
+        "retime": 0,
+        "macro": 0
+      },
+      "seed": 1,
+      "result": "pass",
+      "vector": "tests/bug002_reqptr_vectors/bug002_reqptr_after_BASE_010.vec",
+      "vector_sha256": "81499c442756c51b42abb230128c6c25d480189cddd6d03a1d051de1629475bc",
+      "simulation_log_sha256": "8b837d93064eb2b78f92fb56ea1d2f18f163d4f3279557a667e2245cad99803a",
+      "rtl_sha256": "90f51660f5f17d9a60a47c64e501900644c22d788fca4293a68b4782e57a7d58",
+      "first_mismatch": null,
+      "repeat_bins": {}
+    },
+    {
+      "run_id": "bug002_reqptr_after_MACRO_001",
+      "test": "TEST-001",
+      "configuration": "CFG-MACRO",
+      "tuple": {
+        "depth": 8,
+        "width": 32,
+        "retime": 0,
+        "macro": 1
+      },
+      "seed": 1,
+      "result": "pass",
+      "vector": "tests/bug002_reqptr_vectors/bug002_reqptr_after_MACRO_001.vec",
+      "vector_sha256": "31766a2081d4d5dfe972d3be0eca41d18528a8530fcac0f2fc4d6145147670dc",
+      "simulation_log_sha256": "f6268e440224e6120dd24d9bba8b9e860e14c0b03c971fe74d322b1fd8638637",
+      "rtl_sha256": "90f51660f5f17d9a60a47c64e501900644c22d788fca4293a68b4782e57a7d58",
+      "first_mismatch": null,
+      "repeat_bins": {}
+    },
+    {
+      "run_id": "bug002_reqptr_after_MACRO_009",
+      "test": "TEST-009",
+      "configuration": "CFG-MACRO",
+      "tuple": {
+        "depth": 8,
+        "width": 32,
+        "retime": 0,
+        "macro": 1
+      },
+      "seed": 1,
+      "result": "pass",
+      "vector": "tests/bug002_reqptr_vectors/bug002_reqptr_after_MACRO_009.vec",
+      "vector_sha256": "ae76cc0fcbe354c80f3a8c4b066b481e73b47379ab1a435488dce5e27b591345",
+      "simulation_log_sha256": "b6faf5cb86d9c275a5d13fd66bd966968a83924ea8480596117e77b1581da4d7",
+      "rtl_sha256": "90f51660f5f17d9a60a47c64e501900644c22d788fca4293a68b4782e57a7d58",
+      "first_mismatch": null,
+      "repeat_bins": {}
+    },
+    {
+      "run_id": "bug002_reqptr_after_MACRO_010",
+      "test": "TEST-010",
+      "configuration": "CFG-MACRO",
+      "tuple": {
+        "depth": 8,
+        "width": 32,
+        "retime": 0,
+        "macro": 1
+      },
+      "seed": 1,
+      "result": "pass",
+      "vector": "tests/bug002_reqptr_vectors/bug002_reqptr_after_MACRO_010.vec",
+      "vector_sha256": "81499c442756c51b42abb230128c6c25d480189cddd6d03a1d051de1629475bc",
+      "simulation_log_sha256": "f4ef54109b9a73ec518bb72a9a1985a43ca029d3a858d8d0d680281dbd854043",
+      "rtl_sha256": "90f51660f5f17d9a60a47c64e501900644c22d788fca4293a68b4782e57a7d58",
+      "first_mismatch": null,
+      "repeat_bins": {}
+    },
+    {
+      "run_id": "bug002_reqptr_after_MACRO_012",
+      "test": "TEST-012",
+      "configuration": "CFG-MACRO",
+      "tuple": {
+        "depth": 8,
+        "width": 32,
+        "retime": 0,
+        "macro": 1
+      },
+      "seed": 1,
+      "result": "pass",
+      "vector": "tests/bug002_reqptr_vectors/bug002_reqptr_after_MACRO_012.vec",
+      "vector_sha256": "c1eb460c0efbd449eec7c3264a28b71acbf5c5cc76661998081c7488a11358b2",
+      "simulation_log_sha256": "4d045878c72784fa5835c554a30e00ed4ad560f7fa9e5da8b5d2d38635a462d7",
+      "rtl_sha256": "90f51660f5f17d9a60a47c64e501900644c22d788fca4293a68b4782e57a7d58",
+      "first_mismatch": null,
+      "repeat_bins": {}
+    },
+    {
+      "run_id": "bug002_reqptr_after_MIN_001",
+      "test": "TEST-001",
+      "configuration": "CFG-MIN",
+      "tuple": {
+        "depth": 2,
+        "width": 1,
+        "retime": 0,
+        "macro": 0
+      },
+      "seed": 1,
+      "result": "pass",
+      "vector": "tests/bug002_reqptr_vectors/bug002_reqptr_after_MIN_001.vec",
+      "vector_sha256": "ede2ee55f4db7eba1e586d071e5e042bf4a4a9d163c672507bf3c71dc400b6de",
+      "simulation_log_sha256": "6f2439dd78120b1e17fe589fee1602b3d5829fa775268798ae43d37bc0a5738f",
+      "rtl_sha256": "90f51660f5f17d9a60a47c64e501900644c22d788fca4293a68b4782e57a7d58",
+      "first_mismatch": null,
+      "repeat_bins": {}
+    },
+    {
+      "run_id": "bug002_reqptr_after_MIN_009",
+      "test": "TEST-009",
+      "configuration": "CFG-MIN",
+      "tuple": {
+        "depth": 2,
+        "width": 1,
+        "retime": 0,
+        "macro": 0
+      },
+      "seed": 1,
+      "result": "pass",
+      "vector": "tests/bug002_reqptr_vectors/bug002_reqptr_after_MIN_009.vec",
+      "vector_sha256": "255cb3258a5f297b89d3de52306dd173594f0463b58e02bc385672a66cd5bfaf",
+      "simulation_log_sha256": "1c54ed87b1af46c86bd95aa5ffcf276788272c3d067d0d41361cf8ad686f2f59",
+      "rtl_sha256": "90f51660f5f17d9a60a47c64e501900644c22d788fca4293a68b4782e57a7d58",
+      "first_mismatch": null,
+      "repeat_bins": {}
+    },
+    {
+      "run_id": "bug002_reqptr_after_MIN_010",
+      "test": "TEST-010",
+      "configuration": "CFG-MIN",
+      "tuple": {
+        "depth": 2,
+        "width": 1,
+        "retime": 0,
+        "macro": 0
+      },
+      "seed": 1,
+      "result": "pass",
+      "vector": "tests/bug002_reqptr_vectors/bug002_reqptr_after_MIN_010.vec",
+      "vector_sha256": "582ab1b708e7415d29c4e7847732ef110700af94da8b5436da94cd6e33e36032",
+      "simulation_log_sha256": "ac267e31dde11a65b713de6cc3e255189dc816d829b2a42b3f11f34e55bbf0c7",
+      "rtl_sha256": "90f51660f5f17d9a60a47c64e501900644c22d788fca4293a68b4782e57a7d58",
+      "first_mismatch": null,
+      "repeat_bins": {}
+    },
+    {
+      "run_id": "bug002_reqptr_after_ODD_001",
+      "test": "TEST-001",
+      "configuration": "CFG-ODD",
+      "tuple": {
+        "depth": 5,
+        "width": 32,
+        "retime": 0,
+        "macro": 0
+      },
+      "seed": 1,
+      "result": "pass",
+      "vector": "tests/bug002_reqptr_vectors/bug002_reqptr_after_ODD_001.vec",
+      "vector_sha256": "2e681ea3f1de5655bf1027df5cf0b13fdefed57966af51188d6238a663aca755",
+      "simulation_log_sha256": "a4092a5791df3b94c170808ce6602f0f08c70aea9ea0adbeb0aa2c7a6d3ccd55",
+      "rtl_sha256": "90f51660f5f17d9a60a47c64e501900644c22d788fca4293a68b4782e57a7d58",
+      "first_mismatch": null,
+      "repeat_bins": {}
+    },
+    {
+      "run_id": "bug002_reqptr_after_ODD_009",
+      "test": "TEST-009",
+      "configuration": "CFG-ODD",
+      "tuple": {
+        "depth": 5,
+        "width": 32,
+        "retime": 0,
+        "macro": 0
+      },
+      "seed": 1,
+      "result": "pass",
+      "vector": "tests/bug002_reqptr_vectors/bug002_reqptr_after_ODD_009.vec",
+      "vector_sha256": "55eb3a20eeb8745f12dab8d09fb026a7200903d7fa08b2429d7d55ac101cf7d1",
+      "simulation_log_sha256": "2315c107cb8b81492b189e052a1288f546715581dcd6557839b59432083b485a",
+      "rtl_sha256": "90f51660f5f17d9a60a47c64e501900644c22d788fca4293a68b4782e57a7d58",
+      "first_mismatch": null,
+      "repeat_bins": {}
+    },
+    {
+      "run_id": "bug002_reqptr_after_ODD_010",
+      "test": "TEST-010",
+      "configuration": "CFG-ODD",
+      "tuple": {
+        "depth": 5,
+        "width": 32,
+        "retime": 0,
+        "macro": 0
+      },
+      "seed": 1,
+      "result": "pass",
+      "vector": "tests/bug002_reqptr_vectors/bug002_reqptr_after_ODD_010.vec",
+      "vector_sha256": "ef8f885c3199f4b7beca6b59987e02cfabeb5b11f7122d73c3a50084bde5cbe1",
+      "simulation_log_sha256": "ad0ecb545f3041d7435947196483bd68642aa9ed0e0156ac819b9953394c54b2",
+      "rtl_sha256": "90f51660f5f17d9a60a47c64e501900644c22d788fca4293a68b4782e57a7d58",
+      "first_mismatch": null,
+      "repeat_bins": {}
+    },
+    {
+      "run_id": "bug002_reqptr_after_RETIME_001",
+      "test": "TEST-001",
+      "configuration": "CFG-RETIME",
+      "tuple": {
+        "depth": 8,
+        "width": 32,
+        "retime": 1,
+        "macro": 0
+      },
+      "seed": 1,
+      "result": "pass",
+      "vector": "tests/bug002_reqptr_vectors/bug002_reqptr_after_RETIME_001.vec",
+      "vector_sha256": "49f25b0127a8b3f210ba9bf1e507e3f7e81d0fdf0344148c583d3cbb974cf5f6",
+      "simulation_log_sha256": "8e8931469911c66e80bfe15a2c8c4bf07ac285349c646456eefdf9148d081b35",
+      "rtl_sha256": "90f51660f5f17d9a60a47c64e501900644c22d788fca4293a68b4782e57a7d58",
+      "first_mismatch": null,
+      "repeat_bins": {}
+    },
+    {
+      "run_id": "bug002_reqptr_after_RETIME_009",
+      "test": "TEST-009",
+      "configuration": "CFG-RETIME",
+      "tuple": {
+        "depth": 8,
+        "width": 32,
+        "retime": 1,
+        "macro": 0
+      },
+      "seed": 1,
+      "result": "pass",
+      "vector": "tests/bug002_reqptr_vectors/bug002_reqptr_after_RETIME_009.vec",
+      "vector_sha256": "5be13f751b86d55f302d40cb146d7df4f4cb724029fa761d9678d57b314d1e5d",
+      "simulation_log_sha256": "09f81ba566dd5be28a35dc38bf6e87db36666ddf11794df4278d784deac1023f",
+      "rtl_sha256": "90f51660f5f17d9a60a47c64e501900644c22d788fca4293a68b4782e57a7d58",
+      "first_mismatch": null,
+      "repeat_bins": {}
+    },
+    {
+      "run_id": "bug002_reqptr_after_RETIME_010",
+      "test": "TEST-010",
+      "configuration": "CFG-RETIME",
+      "tuple": {
+        "depth": 8,
+        "width": 32,
+        "retime": 1,
+        "macro": 0
+      },
+      "seed": 1,
+      "result": "pass",
+      "vector": "tests/bug002_reqptr_vectors/bug002_reqptr_after_RETIME_010.vec",
+      "vector_sha256": "d74301f58f580c10ccaafbf830920aeddb8c32317528acaae134c0800f5e6a37",
+      "simulation_log_sha256": "05c59b7067b44dfbbf6d8e98bb774a69970f67504c9d0e7dfa3117adc11861ea",
+      "rtl_sha256": "90f51660f5f17d9a60a47c64e501900644c22d788fca4293a68b4782e57a7d58",
+      "first_mismatch": null,
+      "repeat_bins": {}
+    },
+    {
+      "run_id": "bug002_reqptr_before_BASE",
+      "test": "TEST-010",
+      "configuration": "CFG-BASE",
+      "tuple": {
+        "depth": 8,
+        "width": 32,
+        "retime": 0,
+        "macro": 0
+      },
+      "seed": 1,
+      "result": "fail",
+      "vector": "tests/bug002_reqptr_vectors/bug002_reqptr_before_BASE.vec",
+      "vector_sha256": "81499c442756c51b42abb230128c6c25d480189cddd6d03a1d051de1629475bc",
+      "simulation_log_sha256": "16310d65f37bb8f372609c5119b3bae5dd070925743f4dcf4250f776c77da584",
+      "rtl_sha256": "12499b3288ca719107991c2123cc2db76f61d687f9b834a847d3f609bf85b4a3",
+      "first_mismatch": "MISMATCH row=1149 side=primary phase=after flags=30 expected=b9 data=e1fab9d7 expected=e1fab9d7",
+      "repeat_bins": {}
+    },
+    {
+      "run_id": "bug002_reqptr_before_RETIME",
+      "test": "TEST-010",
+      "configuration": "CFG-RETIME",
+      "tuple": {
+        "depth": 8,
+        "width": 32,
+        "retime": 1,
+        "macro": 0
+      },
+      "seed": 1,
+      "result": "fail",
+      "vector": "tests/bug002_reqptr_vectors/bug002_reqptr_before_RETIME.vec",
+      "vector_sha256": "d74301f58f580c10ccaafbf830920aeddb8c32317528acaae134c0800f5e6a37",
+      "simulation_log_sha256": "5660fd68a2d4610b0f894a36e03dd572cab884aa007c78fd92efa7861137ca65",
+      "rtl_sha256": "12499b3288ca719107991c2123cc2db76f61d687f9b834a847d3f609bf85b4a3",
+      "first_mismatch": "MISMATCH row=1165 side=primary phase=after flags=30 expected=39 data=e1fab9d7 expected=e1fab9d7",
+      "repeat_bins": {}
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+dut/m_vlsit_sfifo_mem.sv
+dut/m_vlsit_sfifo_rd.sv
+dut/m_vlsit_sfifo_wr.sv
+dut/m_vlsit_sfifo_top.sv
+env/sfifo_if.sv
+env/sfifo_checker.sv
+env/sfifo_coverage.sv
+tb/sfifo_dut_pair.sv
+tb/tb_sfifo_verilator.sv
