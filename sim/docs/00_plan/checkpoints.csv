@@ -99,3 +99,4 @@ checkpoint_id,spec_test,requirement_id,criterion
 "CP-018-03","ADD-001","REQ-FUNC-010","reject does not store/pop"
 "CP-018-04","ADD-001","REQ-FUNC-010","both pointers preserve local state"
 "CP-018-05","ADD-001","REQ-FUNC-009","each representative pulse/acceptance mutant is rejected"
+"CP-010-07","TEST-010","REQ-SRST-008","Distinct low sampled while already in HOLD queues a second flush"

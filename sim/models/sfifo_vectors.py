@@ -304,8 +304,8 @@ class Batch:
                         burst(1, sw=sw)
 
                 # REQ-SRST-008 second pulse: one-cycle request, release, then a new low level that
-                # the write domain samples while the FSM is still in REQ, and then in PTR.
-                for target in ("REQ", "PTR"):
+                # the write domain samples while the FSM is still in REQ, PTR, and HOLD.
+                for target in ("REQ", "PTR", "HOLD"):
                     burst(2 * horizon)
                     seek(lambda: self.fifo.ws == "RUN")
                     write_edges(1, True)
@@ -313,6 +313,8 @@ class Batch:
                         write_edges(1, False)
                     else:
                         seek(lambda: self.fifo.ws == "PTR")
+                        if target == "HOLD":
+                            write_edges(1, False)
                     if self.fifo.ws != target:
                         raise ValueError(f"reference second pulse missed state {target}")
                     write_edges(1, True)

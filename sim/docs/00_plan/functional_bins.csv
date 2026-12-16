@@ -197,3 +197,8 @@ cg_cov003_ratio_9_2,COV-003,CFG-MIN,REQ-CLK-001,t_011_clock_ratios_min,OB-011-MI
 cg_cov003_coincident,COV-003,CFG-MIN,REQ-CLK-001,t_011_clock_ratios_min,OB-011-MIN-CLK-001
 cg_cov003_wr_first,COV-003,CFG-MIN,REQ-CLK-001,t_011_clock_ratios_min,OB-011-MIN-CLK-001
 cg_cov003_rd_first,COV-003,CFG-MIN,REQ-CLK-001,t_011_clock_ratios_min,OB-011-MIN-CLK-001
+cg_cov006_repeat_after_hold,COV-006,CFG-BASE,REQ-SRST-008,t_010_reset_priority_base,OB-010-BASE-SRST-008
+cg_cov006_repeat_after_hold,COV-006,CFG-RETIME,REQ-SRST-008,t_010_reset_priority_retime,OB-010-RETIME-SRST-008
+cg_cov006_repeat_after_hold,COV-006,CFG-MACRO,REQ-SRST-008,t_010_reset_priority_macro,OB-010-MACRO-SRST-008
+cg_cov006_repeat_after_hold,COV-006,CFG-ODD,REQ-SRST-008,t_010_reset_priority_odd,OB-010-ODD-SRST-008
+cg_cov006_repeat_after_hold,COV-006,CFG-MIN,REQ-SRST-008,t_010_reset_priority_min,OB-010-MIN-SRST-008

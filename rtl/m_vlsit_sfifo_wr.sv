@@ -100,7 +100,7 @@ module m_vlsit_sfifo_wr #(
   logic [LPARA_ARITH_W-1:0] w_rptr_ext;
   logic [LPARA_ARITH_W-1:0] w_occ_nxt;
   logic [LPARA_ARITH_W-1:0] w_full_thr_ext;
-  logic [LPARA_ARITH_W-1:0] w_addr_ext;
+  logic [LPARA_ADDR_W-1:0] w_addr;
 
   logic w_ack_v;
   logic w_wr_blk;
@@ -216,6 +216,7 @@ module m_vlsit_sfifo_wr #(
       reg_sw_rst_busy <= 1'b0;
       reg_req_wr      <= 1'b0;
     end else begin
+      // DEC-025: update busy on the same edge as the FSM.
       reg_sw_rst_busy <= (w_fsm_srst_nxt_state != ENUM_ST_RUN);
       reg_req_wr      <= (w_fsm_srst_nxt_state == ENUM_ST_REQ) |
                          (w_fsm_srst_nxt_state == ENUM_ST_PTR) |
@@ -230,6 +231,7 @@ module m_vlsit_sfifo_wr #(
   // until RUN takes it (the next sequence starts in REQ). A low level held from RUN without a
   // release is one request and sets nothing. The release flop is always 1 in REL, because HOLD
   // leaves only when i_rst_n_sw is 1.
+  // DEC-026: sampled release then a distinct low outside RUN queues another flush.
   always_ff @(posedge i_clk_wr, negedge i_rst_n_wr) begin : p_ff_sw_rst_pend
     if (!i_rst_n_wr) begin
       reg_sw_rst_rlsd <= 1'b0;
@@ -247,9 +249,9 @@ module m_vlsit_sfifo_wr #(
 
   // Memory write address: the write pointer modulo DEPTH.
   always_comb begin : p_com_wr_addr
-    w_addr_ext = w_wptr_ext;
+    w_addr = w_wptr_ext[LPARA_ADDR_W-1:0];
     if (w_wptr_ext >= PARA_SFIFO_DEPTH)
-      w_addr_ext = w_wptr_ext - PARA_SFIFO_DEPTH;
+      w_addr = LPARA_ADDR_W'(w_wptr_ext - PARA_SFIFO_DEPTH);
   end
 
   // Output mapping. o_full and o_full_thr are a flop output combined with the block term by one
@@ -261,7 +263,7 @@ module m_vlsit_sfifo_wr #(
   assign o_req_wr      = reg_req_wr;
   assign o_wr_ptr      = reg_wptr;
   assign o_mem_wr_en   = w_wr_acc;
-  assign o_mem_wr_addr = w_addr_ext[LPARA_ADDR_W-1:0];
+  assign o_mem_wr_addr = w_addr;
   assign o_mem_wr_data = i_wr_data;
 
 endmodule

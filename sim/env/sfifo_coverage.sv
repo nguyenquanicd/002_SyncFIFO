@@ -93,6 +93,7 @@ module sfifo_coverage #(parameter int DEPTH = 8);
     end
     $display("BIN cg_cov006_repeat_after_req %0d", repeat_after[1]);
     $display("BIN cg_cov006_repeat_after_ptr %0d", repeat_after[2]);
+    $display("BIN cg_cov006_repeat_after_hold %0d", repeat_after[3]);
     $display("BIN cg_cov006_repeat_after_rel %0d", repeat_after[4]);
   endtask
 endmodule

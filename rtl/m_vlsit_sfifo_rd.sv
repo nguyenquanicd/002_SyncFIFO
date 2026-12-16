@@ -94,7 +94,7 @@ module m_vlsit_sfifo_rd #(
   logic [LPARA_ARITH_W-1:0] w_wptr_ext;
   logic [LPARA_ARITH_W-1:0] w_occ_nxt;
   logic [LPARA_ARITH_W-1:0] w_empty_thr_ext;
-  logic [LPARA_ARITH_W-1:0] w_addr_ext;
+  logic [LPARA_ADDR_W-1:0] w_addr;
 
   logic w_req_v;
   logic w_rd_blk;
@@ -208,9 +208,9 @@ module m_vlsit_sfifo_rd #(
   // storage output register already shows the next word (show-ahead). The storage is read in
   // every cycle.
   always_comb begin : p_com_rd_addr
-    w_addr_ext = w_rptr_nxt_ext;
+    w_addr = w_rptr_nxt_ext[LPARA_ADDR_W-1:0];
     if (w_rptr_nxt_ext >= PARA_SFIFO_DEPTH)
-      w_addr_ext = w_rptr_nxt_ext - PARA_SFIFO_DEPTH;
+      w_addr = LPARA_ADDR_W'(w_rptr_nxt_ext - PARA_SFIFO_DEPTH);
   end
 
   // Output mapping. o_empty and o_empty_thr are a flop output combined with the block term by one
@@ -221,7 +221,7 @@ module m_vlsit_sfifo_rd #(
   assign o_underflow   = reg_underflow;
   assign o_ack_rd      = reg_ack_rd;
   assign o_rd_ptr      = reg_rptr;
-  assign o_mem_rd_addr = w_addr_ext[LPARA_ADDR_W-1:0];
+  assign o_mem_rd_addr = w_addr;
   assign o_rd_data     = i_mem_rd_data;
 
 endmodule

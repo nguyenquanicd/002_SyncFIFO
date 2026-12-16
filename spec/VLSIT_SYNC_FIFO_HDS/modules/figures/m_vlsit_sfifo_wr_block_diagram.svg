@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="420" viewBox="550 380 630 420" font-family="Arial, Helvetica, sans-serif" font-size="18">
+<rect x="550" y="380" width="630" height="420" fill="#FFFFFF"/>
+<rect x="580" y="410" width="570" height="360" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<rect x="620" y="510" width="160" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-dasharray="8 4"/>
+<text x="700" y="536" text-anchor="middle">Reset handshake</text>
+<text x="700" y="558" text-anchor="middle">(function)</text>
+<rect x="890" y="510" width="220" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-dasharray="8 4"/>
+<text x="1000" y="536" text-anchor="middle">Write pointer and flags</text>
+<text x="1000" y="558" text-anchor="middle">(function)</text>
+<rect x="890" y="665" width="220" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-dasharray="8 4"/>
+<text x="1000" y="691" text-anchor="middle">Memory write interface</text>
+<text x="1000" y="713" text-anchor="middle">(function)</text>
+<text x="1128" y="451" text-anchor="end">m_vlsit_sfifo_wr</text>
+<text x="1128" y="473" text-anchor="end">(module boundary)</text>
+<text x="805" y="526" text-anchor="middle">BLK</text>
+<text x="1033" y="602" text-anchor="middle">WRI</text>
+<path d="M 780 540 L 890 540" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="890,540 878,546 878,534" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1000 570 L 1000 660" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1000,660 994,648 1006,648" fill="#000000" stroke="#000000" stroke-width="1"/>
+</svg>

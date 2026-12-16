@@ -1,0 +1,80 @@
+{
+  "run_id": "microspec_wf016_b",
+  "configuration": "CFG-RETIME",
+  "test": "TEST-010",
+  "seed": 1,
+  "tuple": {
+    "depth": 8,
+    "width": 32,
+    "retime": 1,
+    "macro": 0
+  },
+  "frequency_ratio": [
+    1,
+    1
+  ],
+  "phase_ticks": 0,
+  "commands": [
+    {
+      "argv": [
+        "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\.sfifo_candidate\\002_SyncFIFO\\sim\\runs\\microspec1_0162\\sfifo.exe",
+        "+vectors=vectors.txt",
+        "+wave=signals.vcd",
+        "+wave_from=1378",
+        "+wave_to=1400"
+      ],
+      "cwd": "C:\\HQuan\\102_MyGithub\\VLSIT_OPEN_IP_CORE\\.sfifo_candidate\\002_SyncFIFO\\sim\\runs\\microspec_wf016_b",
+      "timeout_seconds": 60,
+      "log": "simulation.txt",
+      "returncode": 0,
+      "wall_seconds": 0.13999999999941792
+    }
+  ],
+  "busy_timing": "same-edge",
+  "source_origin": "working RTL",
+  "build_status": "pass",
+  "simulation_status": "pass",
+  "ai_generated_harness": true,
+  "inputs": {
+    "dut/m_vlsit_sfifo_mem.sv": "1a57776cd7917522abf0a0ff2db1cb9078dfaf4f97592c4eb086953768a15927",
+    "dut/m_vlsit_sfifo_rd.sv": "759df41cbf85f2b769f98759ab28234a603f78c050908403d1c30a0b09886a19",
+    "dut/m_vlsit_sfifo_wr.sv": "c525caf7bc4f60c2f42e7b344c528810783e6e049c8122729be08c8b8f17fe21",
+    "dut/m_vlsit_sfifo_top.sv": "1260a9ab8e001113827ed9a941f70124f0c288f707d0095d5623394ee9ef7203",
+    "models/sfifo_vectors.py": "1ef5e1290bf3b3375e1e736df5a9ed00338e733d3ed60d4552f26825264a3176",
+    "env/sfifo_checker.sv": "68d3d1340d0ece85399093037101bfcacc565aa76a40a0af0cc66fe86f79a1d9",
+    "env/sfifo_coverage.sv": "441dc4710de5a4c27b48d6dd29320a97d3874efc20aeb17340946f0969a1396d",
+    "env/sfifo_if.sv": "40c12c60c3e0866b6a99526ed2bf1fb0a44074e9c5f6a83ada831a156409c218",
+    "env/filelists/common.f": "9f907fc267da56ebe61beb8f8380b0030f948bb5510494f3f419c1d8bc7f9e7b",
+    "env/filelists/macro.f": "cbb016d990b59ac6441a2c19d7540f0df0523c58c916f97c4f96bf8dc1288941",
+    "tb/sfifo_dut_pair.sv": "a88f3c1f0588ad50d1a50f1341647b3363cfa89bc8baac96ef7a9462ca0dbfed",
+    "tb/sfifo_main.cpp": "97cd8622746c9243eccfd3a15333637327e75615e1fba23390ecff4481984901",
+    "tb/tb_sfifo_verilator.sv": "a45e73a19705108ab7e0dcc28414c5c7f4a15d6828c972e55cbc0e26ee861672",
+    "scripts/collect_regression.py": "5040e2b16865fd0800fa268d9e866cb4839bc6a89e347807adf2296cecb8c341",
+    "scripts/plan_campaign.py": "8f560bb4a0061017755dea6b00fd0886f0d81308fe734fe31dab9fa07c91d8c4",
+    "scripts/run_campaign.py": "f93391094f520eef4f7caf7f5f71cbcc2fbac5114070136c2df31aec2c0b41fa",
+    "scripts/run_verilator.py": "9a17c3015ab2f87122bf58f31d656581c975ce3f72d36767b5959c078308d1ef",
+    "scripts/summarize_coverage.py": "0965656f4c61add5d77fe36a7cf93c7e965195dbe35044346b4313bb58848b77",
+    "scripts/vlsit_sim_workspace.py": "9d02579e4ec6e156b71ab9edf2f043a5bda479d5b17cb5bf918310537ff5c6f2"
+  },
+  "environment": {
+    "VERILATOR_ROOT": "C:\\Tools\\oss-cad-suite\\share\\verilator",
+    "PATH": "C:\\Users\\PC\\Tools\\msys64\\ucrt64\\bin;C:\\Tools\\oss-cad-suite\\bin;C:/Users/PC/Tools/msys64/ucrt64/bin;C:/Tools/oss-cad-suite/bin;C:/Tools/oss-cad-suite/lib;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1215-108-0_26.1215.108.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell;C:\\Users\\PC\\.codex\\tmp\\arg0-windows\\codex-arg0jGXkdh;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1215-108-0_26.1215.108.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1215-108-0_26.1215.108.0_x64__3k8sg7r9htsxt\\dependencies\\native\\libheif\\libheif\\bin;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1215-108-0_26.1215.108.0_x64__3k8sg7r9htsxt\\dependencies\\native\\jxrlib\\jxrlib\\bin;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1215-108-0_26.1215.108.0_x64__3k8sg7r9htsxt\\dependencies\\native\\poppler\\Library\\bin;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1215-108-0_26.1215.108.0_x64__3k8sg7r9htsxt\\dependencies\\native\\tectonic;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1215-108-0_26.1215.108.0_x64__3k8sg7r9htsxt\\dependencies\\bin\\override;C:\\windows\\system32;C:\\windows;C:\\windows\\System32\\Wbem;C:\\windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\windows\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Users\\Administrator\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Program Files\\HP\\OMEN-Broadcast\\Common;C:\\Program Files\\Git\\cmd;C:\\Program Files\\GitHub CLI\\;C:\\Users\\PC\\.cargo\\bin;C:\\Users\\PC\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\;C:\\Users\\PC\\AppData\\Local\\Programs\\Python\\Python312\\;C:\\Users\\PC\\AppData\\Local\\Programs\\Python\\Launcher\\;C:\\Users\\PC\\.local\\bin;C:\\Users\\PC\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\PC\\AppData\\Local\\GitHubDesktop\\bin;C:\\Users\\PC\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Program Files\\Emacs\\emacs-31.1\\bin;C:\\Users\\PC\\Tools\\msys64\\ucrt64\\bin;C:\\Users\\PC\\Tools\\msys64\\usr\\bin;C:\\Users\\PC\\AppData\\Local\\Pandoc\\;C:\\Users\\PC\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Typst.Typst_Microsoft.Winget.Source_8wekyb3d8bbwe\\typst-x86_64-pc-windows-msvc;C:\\Users\\PC\\AppData\\Local\\Programs\\nodejs;C:\\questasim64_10.4c\\win64;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1215-108-0_26.1215.108.0_x64__3k8sg7r9htsxt\\dependencies\\bin\\fallback;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1215-108-0_26.1215.108.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1215-108-0_26.1215.108.0_x64__3k8sg7r9htsxt\\dependencies\\native\\git\\cmd;C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1212.4238.0_x64__2p2nqsd0c76g0\\app\\resources"
+  },
+  "reused_build": {
+    "run_id": "microspec1_0162",
+    "executable_sha256": "c8c80a7278640b60907df6d79bf4d4f646510d3acd905bcec61bb3d56f75e471"
+  },
+  "vector_rows": 1534,
+  "waveform_window_rows": [
+    1378,
+    1400
+  ],
+  "artifacts": {
+    "coverage.dat": "cde3c5252904ce34dbf5b8174f36c281e3f9d28a6d311f270df7cc7989eb72b2",
+    "functional_hits.json": "c0f39a8f77774ec18196bf716e3eb0baf056ee0f28439cb5eafbbc37e265691d",
+    "resource_usage.json": "742e164f535298da1cc088749cf472b67bd90a3855a3733e273bc669557fcfdb",
+    "signals.vcd": "2a337abae08109e39350b2a2f5544e722b887a5c1b308623cea1a17acc557f48",
+    "simulation.txt": "4411b3f7f627f367b48e9ba9dd3621a46c0d9508a304d573b6d7c2286eb37a27",
+    "vectors.txt": "8cb4d47d014e1e03d894fc301a104191b9955295bc7ea9925789df21fc10dcfc"
+  }
+}

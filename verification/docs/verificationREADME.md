@@ -1,3 +1,7 @@
+# Candidate waveform evidence
+
+[WF-001–WF-016 comparison](../waveforms_sim/waveform_compare.md) · [Current HDS](../../spec/VLSIT_SYNC_FIFO_HDS/VLSIT_SYNC_FIFO_HDS.md)
+
 # Verification of the synchronous-clock FIFO
 
 Testbench `tb_sfifo.sv` and runner `vlsit_run_sim.py` (Python 3, iverilog 12 or later with `-g2012`; works on Windows and Linux).

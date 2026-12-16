@@ -1,0 +1,68 @@
+{
+  "title": "Using the synchronous FIFO",
+  "out_name": "sfifo_use_flow.drawio",
+  "nodes": [
+    {
+      "id": "BEGIN",
+      "kind": "start",
+      "text": "Start"
+    },
+    {
+      "id": "S01",
+      "kind": "step",
+      "option": "M",
+      "text": "Initialize both clock domains"
+    },
+    {
+      "id": "S02",
+      "kind": "step",
+      "option": "M",
+      "text": "Transfer words when flags permit"
+    },
+    {
+      "id": "S03",
+      "kind": "decision",
+      "option": "O",
+      "text": "Flush requested?"
+    },
+    {
+      "id": "S04",
+      "kind": "step",
+      "option": "O",
+      "text": "Request and complete FIFO flush"
+    },
+    {
+      "id": "FINISH",
+      "kind": "end",
+      "text": "End"
+    }
+  ],
+  "edges": [
+    {
+      "src": "BEGIN",
+      "dst": "S01"
+    },
+    {
+      "src": "S01",
+      "dst": "S02"
+    },
+    {
+      "src": "S02",
+      "dst": "S03"
+    },
+    {
+      "src": "S03",
+      "dst": "S04",
+      "label": "yes"
+    },
+    {
+      "src": "S03",
+      "dst": "FINISH",
+      "label": "no"
+    },
+    {
+      "src": "S04",
+      "dst": "FINISH"
+    }
+  ]
+}

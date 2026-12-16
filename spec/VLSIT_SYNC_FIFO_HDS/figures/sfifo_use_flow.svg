@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="1060" viewBox="170 80 410 1060" font-family="Arial, Helvetica, sans-serif" font-size="18">
+<rect x="170" y="80" width="410" height="1060" fill="#FFFFFF"/>
+<rect x="290" y="110" width="140" height="60" rx="9" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="360" y="147" text-anchor="middle">Start</text>
+<rect x="200" y="270" width="320" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="360" y="296" text-anchor="middle">S01 [M]</text>
+<text x="360" y="318" text-anchor="middle">Initialize both clock domains</text>
+<rect x="220" y="430" width="280" height="100" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="360" y="465" text-anchor="middle">S02 [M]</text>
+<text x="360" y="487" text-anchor="middle">Transfer words when flags</text>
+<text x="360" y="509" text-anchor="middle">permit</text>
+<polygon points="360,620 510,680 360,740 210,680" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="360" y="676" text-anchor="middle">S03 [O]</text>
+<text x="360" y="698" text-anchor="middle">Flush requested?</text>
+<rect x="220" y="850" width="280" height="100" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="360" y="885" text-anchor="middle">S04 [O]</text>
+<text x="360" y="907" text-anchor="middle">Request and complete FIFO</text>
+<text x="360" y="929" text-anchor="middle">flush</text>
+<rect x="290" y="1050" width="140" height="60" rx="9" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="360" y="1087" text-anchor="middle">End</text>
+<text x="387" y="768" text-anchor="middle">yes</text>
+<text x="534" y="668" text-anchor="middle">no</text>
+<path d="M 360 170 L 360 270" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="360,270 354,258 366,258" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 360 330 L 360 430" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="360,430 354,418 366,418" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 360 530 L 360 620" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="360,620 354,608 366,608" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 360 740 L 360 850" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="360,850 354,838 366,838" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 510 680 L 530 680 L 530 1020 L 400 1020 L 400 1050" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="400,1050 394,1038 406,1038" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 360 950 L 360 1050" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="360,1050 354,1038 366,1038" fill="#000000" stroke="#000000" stroke-width="1"/>
+</svg>

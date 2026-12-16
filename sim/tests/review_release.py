@@ -38,7 +38,7 @@ def main():
             log.write(f"=== {config} [{result.returncode}] ===\n{diagnostic}\n")
             lint.append({"configuration": config, "command": command, "exit": result.returncode,
                          "warnings": [line for line in diagnostic.splitlines() if line.startswith("%Warning")]})
-    figures = PROJECT / "spec" / "figures" / "waveforms"
+    figures = PROJECT / "spec" / "VLSIT_SYNC_FIFO_HDS" / "figures" / "waveforms"
     matches = {}
     for svg in sorted(figures.glob("sfifo_wf*.svg")):
         number = int(re.match(r"sfifo_wf(\d+)_", svg.name).group(1))
@@ -46,8 +46,8 @@ def main():
         if source.is_file():
             json.loads(source.read_text(encoding="utf-8-sig"))
             matches[number] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (svg, source)}
-    expected = set(range(1, 16))
-    original_generator = PROJECT / "verification" / "waveforms" / "proto" / "gen_waves.py"
+    expected = set(range(1, 17))
+    original_generator = PROJECT / "verification" / "tests" / "waveform_proto" / "gen_waves.py"
     details = {"TEST-014": {"lint": lint, "structural_signoff": "not recorded"},
                "TEST-015": {"status": "not_run", "reason": "No SyncFIFO STA constraints and timing library supplied"},
                "TEST-016": {"inventory_count": len(expected & set(matches)), "expected": len(expected),

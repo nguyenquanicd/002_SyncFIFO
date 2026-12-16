@@ -1,0 +1,79 @@
+{
+  "page_name": "FSM_RD_RESET",
+  "out_name": "sfifo_rd_reset_fsm.drawio",
+  "function": "rd software reset controller",
+  "initial": "ENUM_ST_RUN",
+  "reset": {
+    "signal": "i_rst_n_rd",
+    "active_level": "low"
+  },
+  "states": [
+    {
+      "name": "ENUM_ST_RUN",
+      "conditional_exit": true,
+      "hold_conditions": [
+        "no request"
+      ]
+    },
+    {
+      "name": "ENUM_ST_RST",
+      "conditional_exit": false,
+      "hold_conditions": []
+    },
+    {
+      "name": "ENUM_ST_ACK",
+      "conditional_exit": true,
+      "hold_conditions": [
+        "flush pending"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "src": "ENUM_ST_RUN",
+      "dst": "ENUM_ST_RST",
+      "label": "request seen"
+    },
+    {
+      "src": "ENUM_ST_RUN",
+      "dst": "ENUM_ST_RUN",
+      "label": "no request"
+    },
+    {
+      "src": "ENUM_ST_RST",
+      "dst": "ENUM_ST_ACK",
+      "label": "next clock edge"
+    },
+    {
+      "src": "ENUM_ST_ACK",
+      "dst": "ENUM_ST_RUN",
+      "label": "write side flushed"
+    },
+    {
+      "src": "ENUM_ST_ACK",
+      "dst": "ENUM_ST_ACK",
+      "label": "flush pending"
+    }
+  ],
+  "condition_aliases": [
+    {
+      "label": "request seen",
+      "expression": "w_req_v"
+    },
+    {
+      "label": "write side flushed",
+      "expression": "!w_req_v && (w_wptr_v == '0)"
+    },
+    {
+      "label": "no request",
+      "expression": "!w_req_v"
+    },
+    {
+      "label": "flush pending",
+      "expression": "w_req_v || (w_wptr_v != '0')"
+    }
+  ],
+  "layout": {
+    "margin": 160
+  }
+}

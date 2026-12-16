@@ -1,0 +1,110 @@
+{
+  "page_name": "BLOCK_DIAGRAM",
+  "out_name": "m_vlsit_sfifo_wr_block_diagram.drawio",
+  "layout": {
+    "gap_h": 110,
+    "gap_v": 95,
+    "margin": 40,
+    "block_h": 60
+  },
+  "top": {
+    "frame_label": [
+      "m_vlsit_sfifo_wr",
+      "(module boundary)"
+    ],
+    "block_label": [
+      "m_vlsit_sfifo_wr",
+      "(module boundary)"
+    ],
+    "block_row": [
+      "m_vlsit_sfifo_wr",
+      "SyncFIFO module.",
+      "TOP section 14.2"
+    ]
+  },
+  "frame_row": [
+    "m_vlsit_sfifo_wr",
+    "Module boundary.",
+    "TOP section 14.2"
+  ],
+  "frame_interfaces": [],
+  "blocks": [
+    {
+      "key": "A",
+      "label": [
+        "Reset handshake",
+        "(function)"
+      ],
+      "block_type": "function",
+      "width": 160,
+      "row": 0,
+      "col": 0,
+      "row_name": "Reset handshake",
+      "function": "Keeps the write reset state and pending request.",
+      "source": "Module section 4.1"
+    },
+    {
+      "key": "B",
+      "label": [
+        "Write pointer and flags",
+        "(function)"
+      ],
+      "block_type": "function",
+      "width": 220,
+      "row": 0,
+      "col": 1,
+      "row_name": "Write pointer and flags",
+      "function": "Advances the write pointer and updates status from the observed read pointer.",
+      "source": "Module section 4.1"
+    },
+    {
+      "key": "C",
+      "label": [
+        "Memory write interface",
+        "(function)"
+      ],
+      "block_type": "function",
+      "width": 220,
+      "row": 1,
+      "col": 1,
+      "row_name": "Memory write interface",
+      "function": "Qualifies writes and sends the current address and payload.",
+      "source": "Module section 4.1"
+    }
+  ],
+  "connectors": [
+    {
+      "id": "BLK",
+      "src": "A",
+      "src_side": "R",
+      "dst": "B",
+      "dst_side": "L"
+    },
+    {
+      "id": "WRI",
+      "src": "B",
+      "src_side": "B",
+      "dst": "C",
+      "dst_side": "T"
+    }
+  ],
+  "externals": [],
+  "nets": [],
+  "interfaces": [
+    {
+      "id": "BLK",
+      "name": "write block and pointer clear",
+      "category": "internal",
+      "active": "A -> B",
+      "signals": "w_wr_blk, w_fsm_srst_current_state"
+    },
+    {
+      "id": "WRI",
+      "name": "accepted write and pointer",
+      "category": "internal",
+      "active": "B -> C",
+      "signals": "w_wr_acc, reg_wptr"
+    }
+  ],
+  "library_sha256": "15DFB183E267D2A94F8CAB316E01EB3D2E9D2F9C006DC816790A394F4123506C"
+}

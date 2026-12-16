@@ -1,0 +1,129 @@
+{
+  "page_name": "FSM_WR_RESET",
+  "out_name": "sfifo_wr_reset_fsm.drawio",
+  "function": "wr software reset controller",
+  "initial": "ENUM_ST_RUN",
+  "reset": {
+    "signal": "i_rst_n_wr",
+    "active_level": "low"
+  },
+  "states": [
+    {
+      "name": "ENUM_ST_RUN",
+      "conditional_exit": true,
+      "hold_conditions": [
+        "no request"
+      ]
+    },
+    {
+      "name": "ENUM_ST_REQ",
+      "conditional_exit": true,
+      "hold_conditions": [
+        "acknowledge pending"
+      ]
+    },
+    {
+      "name": "ENUM_ST_PTR",
+      "conditional_exit": false,
+      "hold_conditions": []
+    },
+    {
+      "name": "ENUM_ST_HOLD",
+      "conditional_exit": true,
+      "hold_conditions": [
+        "request held low"
+      ]
+    },
+    {
+      "name": "ENUM_ST_REL",
+      "conditional_exit": true,
+      "hold_conditions": [
+        "flush pending"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "src": "ENUM_ST_RUN",
+      "dst": "ENUM_ST_REQ",
+      "label": "request accepted"
+    },
+    {
+      "src": "ENUM_ST_RUN",
+      "dst": "ENUM_ST_RUN",
+      "label": "no request"
+    },
+    {
+      "src": "ENUM_ST_REQ",
+      "dst": "ENUM_ST_PTR",
+      "label": "acknowledge seen"
+    },
+    {
+      "src": "ENUM_ST_REQ",
+      "dst": "ENUM_ST_REQ",
+      "label": "acknowledge pending"
+    },
+    {
+      "src": "ENUM_ST_PTR",
+      "dst": "ENUM_ST_HOLD",
+      "label": "next clock edge"
+    },
+    {
+      "src": "ENUM_ST_HOLD",
+      "dst": "ENUM_ST_REL",
+      "label": "request released"
+    },
+    {
+      "src": "ENUM_ST_HOLD",
+      "dst": "ENUM_ST_HOLD",
+      "label": "request held low"
+    },
+    {
+      "src": "ENUM_ST_REL",
+      "dst": "ENUM_ST_RUN",
+      "label": "read side flushed"
+    },
+    {
+      "src": "ENUM_ST_REL",
+      "dst": "ENUM_ST_REL",
+      "label": "flush pending"
+    }
+  ],
+  "condition_aliases": [
+    {
+      "label": "request accepted",
+      "expression": "!i_rst_n_sw || reg_sw_rst_pend"
+    },
+    {
+      "label": "acknowledge seen",
+      "expression": "w_ack_v"
+    },
+    {
+      "label": "request released",
+      "expression": "i_rst_n_sw"
+    },
+    {
+      "label": "read side flushed",
+      "expression": "!w_ack_v && (w_rptr_v == '0)"
+    },
+    {
+      "label": "no request",
+      "expression": "i_rst_n_sw && !reg_sw_rst_pend"
+    },
+    {
+      "label": "acknowledge pending",
+      "expression": "!w_ack_v"
+    },
+    {
+      "label": "request held low",
+      "expression": "!i_rst_n_sw"
+    },
+    {
+      "label": "flush pending",
+      "expression": "w_ack_v || (w_rptr_v != '0')"
+    }
+  ],
+  "layout": {
+    "margin": 160
+  }
+}

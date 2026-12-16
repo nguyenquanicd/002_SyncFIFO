@@ -1,0 +1,141 @@
+{
+  "signal": [
+    [
+      "REQ replay",
+      {
+        "name": "i_rst_n_sw",
+        "wave": "10101........."
+      },
+      {
+        "name": "reg_sw_rst_pend",
+        "wave": "0..1.........0"
+      },
+      {
+        "name": "o_sw_rst_busy",
+        "wave": "01..........01"
+      },
+      {
+        "name": "o_rd_blk",
+        "wave": "0.1.......0..."
+      },
+      {
+        "name": "write reset state",
+        "wave": "==....===...==",
+        "data": [
+          "RUN",
+          "REQ",
+          "PTR",
+          "HOLD",
+          "REL",
+          "RUN",
+          "REQ"
+        ]
+      }
+    ],
+    {},
+    [
+      "PTR replay",
+      {
+        "name": "i_rst_n_sw",
+        "wave": "101....01....."
+      },
+      {
+        "name": "reg_sw_rst_pend",
+        "wave": "0......1.....0"
+      },
+      {
+        "name": "o_sw_rst_busy",
+        "wave": "01..........01"
+      },
+      {
+        "name": "o_rd_blk",
+        "wave": "0.1.......0..."
+      },
+      {
+        "name": "write reset state",
+        "wave": "==....===...==",
+        "data": [
+          "RUN",
+          "REQ",
+          "PTR",
+          "HOLD",
+          "REL",
+          "RUN",
+          "REQ"
+        ]
+      }
+    ],
+    {},
+    [
+      "HOLD replay",
+      {
+        "name": "i_rst_n_sw",
+        "wave": "101.....01....."
+      },
+      {
+        "name": "reg_sw_rst_pend",
+        "wave": "0.......1.....0"
+      },
+      {
+        "name": "o_sw_rst_busy",
+        "wave": "01...........01"
+      },
+      {
+        "name": "o_rd_blk",
+        "wave": "0.1........0..."
+      },
+      {
+        "name": "write reset state",
+        "wave": "==....==.=...==",
+        "data": [
+          "RUN",
+          "REQ",
+          "PTR",
+          "HOLD",
+          "REL",
+          "RUN",
+          "REQ"
+        ]
+      }
+    ],
+    {},
+    [
+      "REL replay",
+      {
+        "name": "i_rst_n_sw",
+        "wave": "10......101..."
+      },
+      {
+        "name": "reg_sw_rst_pend",
+        "wave": "0........1...0"
+      },
+      {
+        "name": "o_sw_rst_busy",
+        "wave": "01..........01"
+      },
+      {
+        "name": "o_rd_blk",
+        "wave": "0.1.......0..."
+      },
+      {
+        "name": "write reset state",
+        "wave": "==....===...==",
+        "data": [
+          "RUN",
+          "REQ",
+          "PTR",
+          "HOLD",
+          "REL",
+          "RUN",
+          "REQ"
+        ]
+      }
+    ]
+  ],
+  "head": {
+    "text": "WF-016 Distinct software reset request, sampled at write edges"
+  },
+  "config": {
+    "hscale": 2
+  }
+}

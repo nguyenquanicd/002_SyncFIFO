@@ -88,7 +88,13 @@
 | Resolution | RTL `rtl/m_vlsit_sfifo_wr.sv` (khối `p_ff_sw_rst_pend`): flop `reg_sw_rst_rlsd` set khi i_rst_n_sw = 1 ngoài RUN; `reg_sw_rst_pend` set khi `reg_sw_rst_rlsd && !i_rst_n_sw` ngoài RUN; cả hai xoá trong RUN; RUN vào REQ khi `i_rst_n_sw` bằng 0 hoặc `reg_sw_rst_pend` bằng 1. Spec: REQ-SRST-008, §10.7 và bảng hierarchy §14.2. Oracle `sim/models/sfifo_vectors.py` mô hình cùng quy tắc; TEST-010 thêm hai kịch bản REQ và PTR; `sim/env/sfifo_coverage.sv` và `functional_bins.csv` thêm bin REQ/PTR. Lint Verilator -Wall cả hai chế độ retime không có cảnh báo mới. Fail-before: `g1_base_rel_diagnostic_001` (REL), `bug002_reqptr_before_BASE/RETIME` (REQ/PTR). Pass-after: `bug002_reqptr_after_BASE_010`, `bug002_reqptr_after_RETIME_010`, `bug002_reqptr_after_MACRO_010`, `bug002_reqptr_after_ODD_010` và `bug002_reqptr_after_MIN_010`. Các lượt kiểm không hồi quy được liệt kê ở Evidence. Commit `f131fba` trên nhánh `fix/bug-002-sw-reset-pending` của submodule 002_SyncFIFO (RTL và spec). Oracle, testbench và bug report nằm trong `sim/`. [Retained evidence for REQ/PTR](bug002_reqptr_confirmation.json). |
 | Status | Closed |
 
-## 4. Closing rules
+## 4. Tái xác nhận trên RTL ứng viên HDS 0.2
+
+Nguyễn Quân phê duyệt giữ hành vi reset hiện tại ngày 2026-12-17. Với BUG-001, SVA-010 và WF-013/014 xác nhận busy đổi cùng cạnh với FSM. Với BUG-002, TEST-010 và WF-016 xác nhận yêu cầu thứ hai trong REQ, PTR, HOLD và REL đều được phục vụ. Bin HOLD hit ở cả năm cấu hình, gồm CFG-MACRO. Không thay đổi trạng thái Closed của hai lỗi.
+
+[HDS hiện hành](../../spec/VLSIT_SYNC_FIFO_HDS/VLSIT_SYNC_FIFO_HDS.md) · [Regression và coverage](microspec_regression.md) · [Đối chiếu waveform](../../verification/waveforms_sim/waveform_compare.md).
+
+## 5. Closing rules
 
 - Fix RTL cần commit và cặp run fail-before/pass-after.
 - Update document cần đường dẫn và revision thay đổi.

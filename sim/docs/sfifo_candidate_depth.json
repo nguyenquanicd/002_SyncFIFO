@@ -1,0 +1,217 @@
+{
+  "tool": "Yosys 0.69+274 with slang; synth -noabc -flatten; ABC AND/OR/XOR/MUX",
+  "reference": {
+    "depth": 8,
+    "data_width": 32,
+    "frequency_goal_mhz": {
+      "WR": 500,
+      "RD": 500
+    }
+  },
+  "budgets": {
+    "WR": 26,
+    "RD": 24,
+    "IN->WR": 27,
+    "IN->RD": 21,
+    "OUT": 5
+  },
+  "sta_status": "pending library, corner and timing constraints",
+  "rtl_sha256": {
+    "dut/VLSIT_CELL_SRAM_1W1R.sv": "6909906837b12754b7c4306c373c780a9d6a9f313f9ace9ea94ca50d47f60c4d",
+    "dut/m_vlsit_sfifo_mem.sv": "1a57776cd7917522abf0a0ff2db1cb9078dfaf4f97592c4eb086953768a15927",
+    "dut/m_vlsit_sfifo_ram_macro.sv": "b87371e651040b33bf5162359198ce83a00514ded02632d1d36ddfdd276120b5",
+    "dut/m_vlsit_sfifo_rd.sv": "759df41cbf85f2b769f98759ab28234a603f78c050908403d1c30a0b09886a19",
+    "dut/m_vlsit_sfifo_top.sv": "1260a9ab8e001113827ed9a941f70124f0c288f707d0095d5623394ee9ef7203",
+    "dut/m_vlsit_sfifo_wr.sv": "c525caf7bc4f60c2f42e7b344c528810783e6e049c8122729be08c8b8f17fe21"
+  },
+  "paths": {
+    "candidate_m0r0": {
+      "WR->OUT": [
+        2,
+        "w_req_wr",
+        "o_empty_thr"
+      ],
+      "IN->OUT": [
+        4,
+        "i_full_thr",
+        "o_full_thr"
+      ],
+      "RD->OUT": [
+        3,
+        "u_vlsit_sfifo_rd.reg_fsm_srst_current_state",
+        "o_empty_thr"
+      ],
+      "WR->WR": [
+        24,
+        "o_sw_rst_busy",
+        "u_vlsit_sfifo_wr.reg_full_thr"
+      ],
+      "IN->WR": [
+        25,
+        "i_rst_n_sw",
+        "u_vlsit_sfifo_wr.reg_full_thr"
+      ],
+      "RD->WR": [
+        16,
+        "w_rd_ptr",
+        "u_vlsit_sfifo_wr.reg_full_thr"
+      ],
+      "WR->RD": [
+        21,
+        "w_req_wr",
+        "u_vlsit_sfifo_rd.reg_empty_thr"
+      ],
+      "RD->RD": [
+        22,
+        "w_rd_ptr",
+        "u_vlsit_sfifo_rd.reg_empty_thr"
+      ],
+      "IN->RD": [
+        19,
+        "i_rd_en",
+        "u_vlsit_sfifo_rd.reg_empty_thr"
+      ]
+    },
+    "candidate_m0r1": {
+      "WR->OUT": [
+        2,
+        "o_sw_rst_busy",
+        "o_full_thr"
+      ],
+      "IN->OUT": [
+        4,
+        "i_full_thr",
+        "o_full_thr"
+      ],
+      "RD->OUT": [
+        3,
+        "u_vlsit_sfifo_rd.reg_fsm_srst_current_state",
+        "o_empty_thr"
+      ],
+      "WR->WR": [
+        19,
+        "o_sw_rst_busy",
+        "u_vlsit_sfifo_wr.reg_full_thr"
+      ],
+      "IN->WR": [
+        20,
+        "i_rst_n_sw",
+        "u_vlsit_sfifo_wr.reg_full_thr"
+      ],
+      "RD->WR": [
+        0,
+        "w_rd_ptr",
+        "u_vlsit_sfifo_wr.w_rptr_v"
+      ],
+      "WR->RD": [
+        3,
+        "u_vlsit_sfifo_mem.gen_array.reg_mem[7]",
+        "o_rd_data"
+      ],
+      "IN->RD": [
+        14,
+        "i_rd_en",
+        "u_vlsit_sfifo_rd.reg_empty_thr"
+      ],
+      "RD->RD": [
+        16,
+        "u_vlsit_sfifo_rd.reg_fsm_srst_current_state",
+        "u_vlsit_sfifo_rd.reg_empty_thr"
+      ]
+    },
+    "candidate_m1r0": {
+      "WR->OUT": [
+        2,
+        "w_req_wr",
+        "o_empty_thr"
+      ],
+      "IN->OUT": [
+        4,
+        "i_full_thr",
+        "o_full_thr"
+      ],
+      "RD->OUT": [
+        3,
+        "u_vlsit_sfifo_rd.reg_fsm_srst_current_state",
+        "o_empty_thr"
+      ],
+      "WR->WR": [
+        24,
+        "o_sw_rst_busy",
+        "u_vlsit_sfifo_wr.reg_full_thr"
+      ],
+      "IN->WR": [
+        25,
+        "i_rst_n_sw",
+        "u_vlsit_sfifo_wr.reg_full_thr"
+      ],
+      "RD->WR": [
+        16,
+        "w_rd_ptr",
+        "u_vlsit_sfifo_wr.reg_full_thr"
+      ],
+      "WR->RD": [
+        21,
+        "w_req_wr",
+        "u_vlsit_sfifo_rd.reg_empty_thr"
+      ],
+      "RD->RD": [
+        22,
+        "w_rd_ptr",
+        "u_vlsit_sfifo_rd.reg_empty_thr"
+      ],
+      "IN->RD": [
+        19,
+        "i_rd_en",
+        "u_vlsit_sfifo_rd.reg_empty_thr"
+      ]
+    },
+    "candidate_m1r1": {
+      "WR->OUT": [
+        2,
+        "o_sw_rst_busy",
+        "o_full_thr"
+      ],
+      "IN->OUT": [
+        4,
+        "i_full_thr",
+        "o_full_thr"
+      ],
+      "RD->OUT": [
+        3,
+        "u_vlsit_sfifo_rd.reg_fsm_srst_current_state",
+        "o_empty_thr"
+      ],
+      "WR->WR": [
+        19,
+        "o_sw_rst_busy",
+        "u_vlsit_sfifo_wr.reg_full_thr"
+      ],
+      "IN->WR": [
+        20,
+        "i_rst_n_sw",
+        "u_vlsit_sfifo_wr.reg_full_thr"
+      ],
+      "RD->WR": [
+        0,
+        "w_rd_ptr",
+        "u_vlsit_sfifo_wr.w_rptr_v"
+      ],
+      "WR->RD": [
+        3,
+        "u_vlsit_sfifo_mem.gen_macro.u_vlsit_sfifo_ram_macro.u_dont_touch_sram.reg_mem[7]",
+        "o_rd_data"
+      ],
+      "IN->RD": [
+        14,
+        "i_rd_en",
+        "u_vlsit_sfifo_rd.reg_empty_thr"
+      ],
+      "RD->RD": [
+        16,
+        "u_vlsit_sfifo_rd.reg_fsm_srst_current_state",
+        "u_vlsit_sfifo_rd.reg_empty_thr"
+      ]
+    }
+  }
+}

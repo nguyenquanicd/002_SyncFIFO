@@ -1,0 +1,110 @@
+{
+  "page_name": "BLOCK_DIAGRAM",
+  "out_name": "m_vlsit_sfifo_rd_block_diagram.drawio",
+  "layout": {
+    "gap_h": 110,
+    "gap_v": 95,
+    "margin": 40,
+    "block_h": 60
+  },
+  "top": {
+    "frame_label": [
+      "m_vlsit_sfifo_rd",
+      "(module boundary)"
+    ],
+    "block_label": [
+      "m_vlsit_sfifo_rd",
+      "(module boundary)"
+    ],
+    "block_row": [
+      "m_vlsit_sfifo_rd",
+      "SyncFIFO module.",
+      "TOP section 14.2"
+    ]
+  },
+  "frame_row": [
+    "m_vlsit_sfifo_rd",
+    "Module boundary.",
+    "TOP section 14.2"
+  ],
+  "frame_interfaces": [],
+  "blocks": [
+    {
+      "key": "A",
+      "label": [
+        "Reset handshake",
+        "(function)"
+      ],
+      "block_type": "function",
+      "width": 160,
+      "row": 0,
+      "col": 0,
+      "row_name": "Reset handshake",
+      "function": "Blocks reads and controls pointer clearing and acknowledge.",
+      "source": "Module section 4.1"
+    },
+    {
+      "key": "B",
+      "label": [
+        "Read pointer and flags",
+        "(function)"
+      ],
+      "block_type": "function",
+      "width": 220,
+      "row": 0,
+      "col": 1,
+      "row_name": "Read pointer and flags",
+      "function": "Advances the read pointer and updates read-side status.",
+      "source": "Module section 4.1"
+    },
+    {
+      "key": "C",
+      "label": [
+        "Show-ahead address",
+        "(function)"
+      ],
+      "block_type": "function",
+      "width": 180,
+      "row": 1,
+      "col": 1,
+      "row_name": "Show-ahead address",
+      "function": "Folds the next read pointer into the storage range.",
+      "source": "Module section 4.1"
+    }
+  ],
+  "connectors": [
+    {
+      "id": "BLK",
+      "src": "A",
+      "src_side": "R",
+      "dst": "B",
+      "dst_side": "L"
+    },
+    {
+      "id": "RDI",
+      "src": "B",
+      "src_side": "B",
+      "dst": "C",
+      "dst_side": "T"
+    }
+  ],
+  "externals": [],
+  "nets": [],
+  "interfaces": [
+    {
+      "id": "BLK",
+      "name": "read block and pointer clear",
+      "category": "internal",
+      "active": "A -> B",
+      "signals": "w_rd_blk, w_fsm_srst_current_state"
+    },
+    {
+      "id": "RDI",
+      "name": "next read pointer",
+      "category": "internal",
+      "active": "B -> C",
+      "signals": "w_rptr_nxt"
+    }
+  ],
+  "library_sha256": "15DFB183E267D2A94F8CAB316E01EB3D2E9D2F9C006DC816790A394F4123506C"
+}
