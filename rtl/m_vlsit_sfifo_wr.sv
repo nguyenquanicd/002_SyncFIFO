@@ -7,11 +7,11 @@
  * Description  : Write side of the synchronous-clock FIFO (write clock domain). It holds the write
  *                pointer (modulo 2 x DEPTH), the registered full and full-threshold flags computed
  *                from the next pointers, the overflow pulse, the memory write port outputs and the
- *                write software reset FSM (RUN, REQ, PTR, HOLD, REL) with its request and busy
- *                flops. The read pointer and the acknowledge of the read clock domain are timed
- *                paths of related clocks: they enter the logic directly (PARA_SFIFO_PTR_RETIME = 0)
- *                or through one retiming flop (PARA_SFIFO_PTR_RETIME = 1). There is no
- *                synchronizer.
+ *                write software reset FSM (RUN, REQ, PTR, HOLD, REL) with its request, busy,
+ *                release and pending flops. The read pointer and the acknowledge of the read clock
+ *                domain are timed paths of related clocks: they enter the logic directly
+ *                (PARA_SFIFO_PTR_RETIME = 0) or through one retiming flop
+ *                (PARA_SFIFO_PTR_RETIME = 1). There is no synchronizer.
  *                i_rst_n_sw = 0 blocks writes at once (no flop in that path).
  */
 `timescale 1ns/1ps
@@ -80,6 +80,8 @@ module m_vlsit_sfifo_wr #(
   srst_state_type_def w_fsm_srst_nxt_state;
 
   logic reg_sw_rst_busy;
+  logic reg_sw_rst_rlsd;
+  logic reg_sw_rst_pend;
   logic reg_req_wr;
   logic reg_overflow;
   logic reg_full;
@@ -169,14 +171,15 @@ module m_vlsit_sfifo_wr #(
       reg_wptr <= w_wptr_nxt;
   end
 
-  // Next state of the write reset FSM. RUN takes the request when i_rst_n_sw is 0. REQ waits for
-  // the acknowledge. PTR lasts one cycle. HOLD waits for i_rst_n_sw = 1. REL waits until the
-  // acknowledge is 0 and the visible read pointer is 0 (flush check), then RUN.
+  // Next state of the write reset FSM. RUN takes the request when i_rst_n_sw is 0 or a request is
+  // pending from the previous sequence (REQ-SRST-008). REQ waits for the acknowledge. PTR lasts
+  // one cycle. HOLD waits for i_rst_n_sw = 1. REL waits until the acknowledge is 0 and the
+  // visible read pointer is 0 (flush check), then RUN.
   always_comb begin : p_com_fsm_srst_nxt
     w_fsm_srst_nxt_state = reg_fsm_srst_current_state;
     case (reg_fsm_srst_current_state)
       ENUM_ST_RUN: begin
-        if (!i_rst_n_sw)
+        if (!i_rst_n_sw || reg_sw_rst_pend)
           w_fsm_srst_nxt_state = ENUM_ST_REQ;
       end
       ENUM_ST_REQ: begin
@@ -217,6 +220,28 @@ module m_vlsit_sfifo_wr #(
       reg_req_wr      <= (w_fsm_srst_nxt_state == ENUM_ST_REQ) |
                          (w_fsm_srst_nxt_state == ENUM_ST_PTR) |
                          (w_fsm_srst_nxt_state == ENUM_ST_HOLD);
+    end
+  end
+
+  // Release flop and pending request flop (REQ-SRST-008): control state, asynchronously reset to
+  // 0, both cleared in RUN. The release flop is set when i_rst_n_sw is 1 at an edge outside RUN:
+  // the request that started the sequence has ended. After that, i_rst_n_sw = 0 at an edge in
+  // any state outside RUN (REQ, PTR, HOLD or REL) is a second request: the pending flop keeps it
+  // until RUN takes it (the next sequence starts in REQ). A low level held from RUN without a
+  // release is one request and sets nothing. The release flop is always 1 in REL, because HOLD
+  // leaves only when i_rst_n_sw is 1.
+  always_ff @(posedge i_clk_wr, negedge i_rst_n_wr) begin : p_ff_sw_rst_pend
+    if (!i_rst_n_wr) begin
+      reg_sw_rst_rlsd <= 1'b0;
+      reg_sw_rst_pend <= 1'b0;
+    end else if (reg_fsm_srst_current_state == ENUM_ST_RUN) begin
+      reg_sw_rst_rlsd <= 1'b0;
+      reg_sw_rst_pend <= 1'b0;
+    end else begin
+      if (i_rst_n_sw)
+        reg_sw_rst_rlsd <= 1'b1;
+      if (reg_sw_rst_rlsd && !i_rst_n_sw)
+        reg_sw_rst_pend <= 1'b1;
     end
   end
 
