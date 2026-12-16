@@ -1,48 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="510" viewBox="270 280 1540 510" font-family="Arial, Helvetica, sans-serif" font-size="18">
-<rect x="270" y="280" width="1540" height="510" fill="#FFFFFF"/>
-<rect x="540" y="410" width="1000" height="350" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1630" height="760" viewBox="190 190 1630 760" font-family="Arial, Helvetica, sans-serif" font-size="18">
+<rect x="190" y="190" width="1630" height="760" fill="#FFFFFF"/>
+<rect x="470" y="340" width="1140" height="500" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
 <rect x="580" y="510" width="240" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
 <text x="700" y="536" text-anchor="middle">u_vlsit_sfifo_wr</text>
 <text x="700" y="558" text-anchor="middle">(m_vlsit_sfifo_wr)</text>
 <rect x="1260" y="510" width="240" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
 <text x="1380" y="536" text-anchor="middle">u_vlsit_sfifo_rd</text>
 <text x="1380" y="558" text-anchor="middle">(m_vlsit_sfifo_rd)</text>
-<rect x="920" y="660" width="240" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
-<text x="1040" y="686" text-anchor="middle">u_vlsit_sfifo_mem</text>
-<text x="1040" y="708" text-anchor="middle">(m_vlsit_sfifo_mem)</text>
-<text x="410" y="581" text-anchor="middle">CRWR</text>
-<text x="410" y="603" text-anchor="middle">i_clk_wr, i_rst_n_wr</text>
-<text x="700" y="331" text-anchor="middle">SRST</text>
-<text x="700" y="353" text-anchor="middle">i_rst_n_sw, o_sw_rst_busy</text>
-<text x="1518" y="451" text-anchor="end">TOP</text>
-<text x="1518" y="473" text-anchor="end">(m_vlsit_sfifo_top)</text>
-<text x="845" y="526" text-anchor="middle">PTR</text>
-<text x="745" y="666" text-anchor="middle">MWP</text>
-<text x="1185" y="666" text-anchor="middle">MRP</text>
-<text x="1640" y="491" text-anchor="middle">RDI</text>
-<text x="1640" y="513" text-anchor="middle">read interface</text>
-<text x="1670" y="581" text-anchor="middle">CRRD</text>
-<text x="1670" y="603" text-anchor="middle">i_clk_rd, i_rst_n_rd</text>
-<text x="435" y="491" text-anchor="middle">WRI</text>
-<text x="435" y="513" text-anchor="middle">write interface</text>
-<path d="M 1500 530 L 1590 530" fill="none" stroke="#000000" stroke-width="2.0"/>
-<polygon points="1590,530 1578,536 1578,524" fill="#000000" stroke="#000000" stroke-width="1"/>
-<path d="M 1590 550 L 1500 550" fill="none" stroke="#000000" stroke-width="2.0"/>
-<polygon points="1500,550 1512,544 1512,556" fill="#000000" stroke="#000000" stroke-width="1"/>
-<path d="M 490 530 L 580 530" fill="none" stroke="#000000" stroke-width="2.0"/>
-<polygon points="580,530 568,536 568,524" fill="#000000" stroke="#000000" stroke-width="1"/>
-<path d="M 490 550 L 580 550" fill="none" stroke="#000000" stroke-width="2.0"/>
-<polygon points="580,550 568,556 568,544" fill="#000000" stroke="#000000" stroke-width="1"/>
-<path d="M 700 360 L 700 510" fill="none" stroke="#000000" stroke-width="2.0"/>
-<polygon points="700,510 694,498 706,498" fill="#000000" stroke="#000000" stroke-width="1"/>
-<path d="M 580 422 L 552 422 L 552 524 A 6 6 0 0 0 552 536 L 552 544 A 6 6 0 0 0 552 556 L 552 700 L 920 700" fill="none" stroke="#000000" stroke-width="2.0"/>
+<rect x="920" y="670" width="240" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="1040" y="696" text-anchor="middle">u_vlsit_sfifo_mem</text>
+<text x="1040" y="718" text-anchor="middle">(m_vlsit_sfifo_mem)</text>
+<text x="1380" y="282" text-anchor="middle">i_clk_rd</text>
+<text x="660" y="912" text-anchor="middle">i_rst_n_wr</text>
+<text x="320" y="503" text-anchor="middle">WRI</text>
+<text x="320" y="525" text-anchor="middle">i_wr_en, i_wr_data</text>
+<text x="320" y="547" text-anchor="middle">i_full_thr</text>
+<text x="320" y="569" text-anchor="middle">o_full, o_full_thr</text>
+<text x="320" y="591" text-anchor="middle">o_overflow</text>
+<text x="660" y="240" text-anchor="middle">SRST</text>
+<text x="660" y="262" text-anchor="middle">i_rst_n_sw</text>
+<text x="660" y="284" text-anchor="middle">o_sw_rst_busy</text>
+<text x="1588" y="381" text-anchor="end">TOP</text>
+<text x="1588" y="403" text-anchor="end">(m_vlsit_sfifo_top)</text>
+<text x="845" y="578" text-anchor="middle">PTR</text>
+<text x="865" y="516" text-anchor="middle">FLUSH</text>
+<text x="755" y="728" text-anchor="middle">MWP</text>
+<text x="1185" y="676" text-anchor="middle">MRP</text>
+<text x="1040" y="282" text-anchor="middle">i_clk_wr</text>
+<text x="1430" y="912" text-anchor="middle">i_rst_n_rd</text>
+<text x="1725" y="470" text-anchor="middle">RDI</text>
+<text x="1725" y="492" text-anchor="middle">i_rd_en</text>
+<text x="1725" y="514" text-anchor="middle">i_empty_thr</text>
+<text x="1725" y="536" text-anchor="middle">o_rd_data</text>
+<text x="1725" y="558" text-anchor="middle">o_empty</text>
+<text x="1725" y="580" text-anchor="middle">o_empty_thr</text>
+<text x="1725" y="602" text-anchor="middle">o_underflow</text>
+<text x="1725" y="624" text-anchor="middle">o_rd_blk</text>
+<path d="M 1040 290 L 1040 670" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1040,670 1034,658 1046,658" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1430 890 L 1430 570" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1430,570 1436,582 1424,582" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1660 540 L 1500 540" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1500,540 1512,534 1512,546" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1380 290 L 1380 510" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1380,510 1374,498 1386,498" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 660 890 L 660 570" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="660,570 666,582 654,582" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 420 540 L 580 540" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="580,540 568,546 568,534" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 660 290 L 660 510" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="660,510 654,498 666,498" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1040 352 L 750 352 L 750 510" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="750,510 744,498 756,498" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1380 352 L 1598 352 L 1598 534 A 6 6 0 0 0 1598 546 L 1598 710 L 1436 710 A 6 6 0 0 0 1424 710 L 1160 710" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1160,710 1172,704 1172,716" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 820 550 L 1034 550 A 6 6 0 0 1 1046 550 L 1260 550" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1260,550 1248,556 1248,544" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 820 530 L 1034 530 A 6 6 0 0 1 1046 530 L 1260 530" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1260,530 1248,536 1248,524" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 750 570 L 750 700 L 920 700" fill="none" stroke="#000000" stroke-width="2.0"/>
 <polygon points="920,700 908,706 908,694" fill="#000000" stroke="#000000" stroke-width="1"/>
-<path d="M 1500 422 L 1528 422 L 1528 524 A 6 6 0 0 0 1528 536 L 1528 544 A 6 6 0 0 0 1528 556 L 1528 700 L 1160 700" fill="none" stroke="#000000" stroke-width="2.0"/>
-<polygon points="1160,700 1172,694 1172,706" fill="#000000" stroke="#000000" stroke-width="1"/>
-<path d="M 820 540 L 1260 540" fill="none" stroke="#000000" stroke-width="2.0"/>
-<polygon points="1260,540 1248,546 1248,534" fill="#000000" stroke="#000000" stroke-width="1"/>
-<path d="M 700 570 L 700 680 L 920 680" fill="none" stroke="#000000" stroke-width="2.0"/>
-<polygon points="920,680 908,686 908,674" fill="#000000" stroke="#000000" stroke-width="1"/>
-<path d="M 1380 570 L 1380 680 L 1160 680" fill="none" stroke="#000000" stroke-width="2.0"/>
-<polygon points="1160,680 1172,674 1172,686" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1340 570 L 1340 690 L 1160 690" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1160,690 1172,684 1172,696" fill="#000000" stroke="#000000" stroke-width="1"/>
 </svg>

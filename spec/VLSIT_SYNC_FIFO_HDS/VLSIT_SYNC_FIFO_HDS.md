@@ -159,7 +159,7 @@ No external bus protocol is used, so no document of `reference/md_doc` is cited.
 | REQ-CLK-001 | The IP shall operate with two clocks, i_clk_wr and i_clk_rd, of different or equal frequency, that are synchronous to each other: one source, a fixed phase relationship, any rational frequency ratio. Behavior shall be correct for every such ratio, including the case in which the two rising edges coincide. | DEC-005 | All configurations | Simulation with several ratios: TEST-011, TEST-017 |
 | REQ-CLK-002 | The IP shall contain no synchronizer and no clock-domain-crossing cell. Every path between the two domains shall be an ordinary timed path from a flip-flop of one domain to a flip-flop or the flag logic of the other, closed by STA with no false-path or asynchronous clock-group exception. | DEC-005 | All configurations | STA review: TEST-015; structural check: TEST-014 |
 | REQ-CLK-003 | With `PARA_SFIFO_PTR_RETIME` = 0 the pointer of the other domain shall enter the flag logic directly. With `PARA_SFIFO_PTR_RETIME` = 1 it shall first be captured by one flip-flop in the destination domain. The parameter shall change only the latency of the flags and the timing of the crossing path, not the function. | DEC-006 | All configurations | Simulation: TEST-006; STA review: TEST-015 |
-| REQ-RESET-001 | Both resets i_rst_n_wr and i_rst_n_rd shall be active-low with asynchronous assertion. While asserted, every flip-flop of the domain shall be at its reset value: pointers 0, o_full 0, o_empty 1, o_overflow 0, o_underflow 0, both reset FSMs in RUN, o_sw_rst_busy 0, handshake flops 0. | REF-003 RST-01 | All configurations | Reset test: TEST-001 |
+| REQ-RESET-001 | Both resets i_rst_n_wr and i_rst_n_rd shall be active-low with asynchronous assertion. While asserted, each control flip-flop of the domain shall be at its reset value: pointers 0, o_full 0, o_empty 1, o_overflow 0, o_underflow 0, both reset FSMs in RUN, o_sw_rst_busy 0, handshake flops 0. | REF-003 RST-01 | All configurations | Reset test: TEST-001 |
 | REQ-RESET-002 | The release of each hardware reset shall be synchronous to the clock of its domain and shall be provided outside the IP. The two resets shall be asserted together. No operation shall start before both resets are released. | DEC-007 | All configurations | Simulation: TEST-001, TEST-011 |
 | REQ-SRST-001 | i_rst_n_sw = 0 in the write domain shall request a software reset. A low level of one cycle shall be enough; a longer low level shall be held until the sequence reaches its hold state. | DEC-007, REF-001 | All configurations | Simulation: TEST-009; waveform WF-013, WF-014 |
 | REQ-SRST-002 | From the cycle in which i_rst_n_sw is 0, writes shall be blocked with no clock delay (no flop in that path): o_full shall be 1, o_full_thr shall show the value of an empty FIFO, and no write shall be accepted. Writes remain blocked until o_sw_rst_busy is 0. A blocked write shall not raise o_overflow. | DEC-007 | All configurations | Simulation: TEST-009; assertion SVA-009 |
@@ -210,13 +210,313 @@ The IP has a write side in the write clock domain, a read side in the read clock
 
 ### 5.2 Block diagram
 
-![Block diagram of the synchronous-clock FIFO: write side, read side and storage in the top frame (diagram spec: figures/sfifo_block_diagram.json). The two pointers and the software reset handshake cross between the sides as timed paths without a synchronizer](figures/sfifo_block_diagram.svg)
+![SyncFIFO architecture. The write and read clocks each branch to the corresponding controller and storage. Hardware resets terminate at their controllers. Interface arrows show the initiating side; the editable source lists return signals and direction.](figures/sfifo_block_diagram.svg)
 
 ```json
-{"page_name":"BLOCK_DIAGRAM","out_name":"sfifo_block_diagram.drawio","table_suffix":"","layout":{"gap_h":100,"gap_v":90,"margin":40,"block_h":60},"top":{"frame_label":["TOP","(m_vlsit_sfifo_top)"],"block_label":["TOP","(m_vlsit_sfifo_top)"],"block_row":["TOP (m_vlsit_sfifo_top)","Synchronous-clock FIFO.","Section 14.2"]},"frame_row":["TOP (m_vlsit_sfifo_top) frame","Structural top of the FIFO that moves words between two synchronous clocks of different frequency. It joins the write side, the read side and the storage and holds no logic of its own. The two pointers cross between the sides as timed paths with no synchronizer.","Section 14.2"],"frame_interfaces":["WRI","RDI","SRST","CRWR","CRRD"],"blocks":[{"key":"W","label":["u_vlsit_sfifo_wr","(m_vlsit_sfifo_wr)"],"width":240,"row":0,"col":0,"row_name":"u_vlsit_sfifo_wr (m_vlsit_sfifo_wr)","function":"Write side in the write clock domain. It owns the write pointer, accepts a write when the FIFO is not full and no software reset blocks it, and keeps the full and full-threshold flags exact by computing them from the next pointers. It raises a one-cycle overflow pulse for a rejected write, drives the memory write port, and runs the write half of the four-phase software reset sequence.","source":"Section 14.2"},{"key":"R","label":["u_vlsit_sfifo_rd","(m_vlsit_sfifo_rd)"],"width":240,"row":0,"col":2,"row_name":"u_vlsit_sfifo_rd (m_vlsit_sfifo_rd)","function":"Read side in the read clock domain. It owns the read pointer, accepts a read when the FIFO is not empty and no software reset blocks it, and keeps the empty and empty-threshold flags exact by computing them from the next pointers. It addresses the storage with the next read pointer so that the output already shows the following word (show-ahead), raises a one-cycle underflow pulse for a rejected read, and runs the read half of the software reset sequence.","source":"Section 14.2"},{"key":"M","label":["u_vlsit_sfifo_mem","(m_vlsit_sfifo_mem)"],"width":240,"row":1,"col":1,"row_name":"u_vlsit_sfifo_mem (m_vlsit_sfifo_mem)","function":"Storage of the FIFO: one write port in the write clock domain and one read port in the read clock domain with a registered output. It is a flop array by default or a library SRAM behind a wrapper. The content is not reset; it is consumed only after the write pointer proved that the entry was written.","source":"Section 14.2"}],"connectors":[{"id":"PTR","src":"W","src_side":"R","dst":"R","dst_side":"L"},{"id":"MWP","src":"W","src_side":"B","dst":"M","dst_side":"L"},{"id":"MRP","src":"R","src_side":"B","dst":"M","dst_side":"R"}],"externals":[{"id":"WRI","block":"W","side":"L","dir":"in","pos":-20,"text":["WRI","write interface"]},{"id":"SRST","block":"W","side":"T","dir":"in","pos":0,"text":["SRST","i_rst_n_sw, o_sw_rst_busy"]},{"id":"RDI","block":"R","side":"R","dir":"out","pos":0,"text":["RDI","read interface"]},{"id":"CRWR","block":"W","side":"L","dir":"in","pos":20,"text":["CRWR","i_clk_wr, i_rst_n_wr"]},{"id":"CRRD","block":"R","side":"R","dir":"in","pos":60,"text":["CRRD","i_clk_rd, i_rst_n_rd"]}],"nets":[{"entry":"CRWR","sinks":[{"id":"CW1","block":"M","side":"L","pos":30}]},{"entry":"CRRD","sinks":[{"id":"CR1","block":"M","side":"R","pos":30}]}],"interfaces":[{"id":"WRI","name":"Write interface (CLK-WR)","category":"handshake (request, flags)","active":"external writer -> TOP","signals":"external -> TOP: i_wr_en [level], i_wr_data, i_full_thr [static]; TOP -> external: o_full [level], o_full_thr [level], o_overflow [pulse]"},{"id":"RDI","name":"Read interface (CLK-RD)","category":"handshake (request, flags, show-ahead data)","active":"external reader -> TOP","signals":"external -> TOP: i_rd_en [level], i_empty_thr [static]; TOP -> external: o_rd_data, o_empty [level], o_empty_thr [level], o_underflow [pulse], o_rd_blk [level]"},{"id":"SRST","name":"Software reset (CLK-WR)","category":"handshake (level request, busy)","active":"external controller -> TOP","signals":"external -> TOP: i_rst_n_sw [level, active-low]; TOP -> external: o_sw_rst_busy [level]"},{"id":"PTR","name":"Pointer exchange and software reset handshake","category":"custom (timed paths, no synchronizer)","active":"u_vlsit_sfifo_wr -> u_vlsit_sfifo_rd (the read side answers with its pointer and acknowledge)","signals":"u_vlsit_sfifo_wr -> u_vlsit_sfifo_rd: o_wr_ptr, o_req_wr; u_vlsit_sfifo_rd -> u_vlsit_sfifo_wr: o_rd_ptr, o_ack_rd"},{"id":"MWP","name":"Memory write port","category":"custom (memory port)","active":"u_vlsit_sfifo_wr -> u_vlsit_sfifo_mem","signals":"u_vlsit_sfifo_wr -> u_vlsit_sfifo_mem: o_mem_wr_en, o_mem_wr_addr, o_mem_wr_data"},{"id":"MRP","name":"Memory read port","category":"custom (memory port)","active":"u_vlsit_sfifo_rd -> u_vlsit_sfifo_mem","signals":"u_vlsit_sfifo_rd -> u_vlsit_sfifo_mem: o_mem_rd_addr; u_vlsit_sfifo_mem -> u_vlsit_sfifo_rd: i_mem_rd_data"},{"id":"CRWR","name":"Clock and reset of the write side","category":"custom","active":"SoC -> TOP","signals":"i_clk_wr, i_rst_n_wr (reset: level, active-low)"},{"id":"CRRD","name":"Clock and reset of the read side","category":"custom","active":"SoC -> TOP","signals":"i_clk_rd, i_rst_n_rd (reset: level, active-low)"}],"legend_note":"The enclosing frame is the top module; blocks inside are its instances. The two clocks are synchronous to each other, so the pointers cross between the sides as timed paths.","library_sha256":"15DFB183E267D2A94F8CAB316E01EB3D2E9D2F9C006DC816790A394F4123506C"}
+{
+  "page_name": "BLOCK_DIAGRAM",
+  "out_name": "sfifo_block_diagram.drawio",
+  "table_suffix": "",
+  "layout": {
+    "gap_h": 100,
+    "gap_v": 100,
+    "margin": 110,
+    "block_h": 60
+  },
+  "top": {
+    "frame_label": [
+      "TOP",
+      "(m_vlsit_sfifo_top)"
+    ],
+    "block_label": [
+      "TOP",
+      "(m_vlsit_sfifo_top)"
+    ],
+    "block_row": [
+      "TOP (m_vlsit_sfifo_top)",
+      "Synchronous-clock FIFO.",
+      "Section 14.2"
+    ]
+  },
+  "frame_row": [
+    "TOP (m_vlsit_sfifo_top) frame",
+    "Structural top of the FIFO that moves words between two synchronous clocks of different frequency. It joins the write side, the read side and the storage and holds no logic of its own. The two pointers cross between the sides as timed paths with no synchronizer.",
+    "Section 14.2"
+  ],
+  "frame_interfaces": [
+    "WRI",
+    "i_rst_n_wr",
+    "SRST",
+    "RDI",
+    "i_rst_n_rd",
+    "i_clk_wr",
+    "i_clk_rd"
+  ],
+  "blocks": [
+    {
+      "key": "W",
+      "label": [
+        "u_vlsit_sfifo_wr",
+        "(m_vlsit_sfifo_wr)"
+      ],
+      "width": 240,
+      "row": 0,
+      "col": 0,
+      "row_name": "u_vlsit_sfifo_wr (m_vlsit_sfifo_wr)",
+      "function": "Write side in the write clock domain. It owns the write pointer, accepts a write when the FIFO is not full and no software reset blocks it, and keeps the full and full-threshold flags exact by computing them from the next pointers. It raises a one-cycle overflow pulse for a rejected write, drives the memory write port, and runs the write half of the four-phase software reset sequence.",
+      "source": "Section 14.2"
+    },
+    {
+      "key": "R",
+      "label": [
+        "u_vlsit_sfifo_rd",
+        "(m_vlsit_sfifo_rd)"
+      ],
+      "width": 240,
+      "row": 0,
+      "col": 2,
+      "row_name": "u_vlsit_sfifo_rd (m_vlsit_sfifo_rd)",
+      "function": "Read side in the read clock domain. It owns the read pointer, accepts a read when the FIFO is not empty and no software reset blocks it, and keeps the empty and empty-threshold flags exact by computing them from the next pointers. It addresses the storage with the next read pointer so that the output already shows the following word (show-ahead), raises a one-cycle underflow pulse for a rejected read, and runs the read half of the software reset sequence.",
+      "source": "Section 14.2"
+    },
+    {
+      "key": "M",
+      "label": [
+        "u_vlsit_sfifo_mem",
+        "(m_vlsit_sfifo_mem)"
+      ],
+      "width": 240,
+      "row": 1,
+      "col": 1,
+      "row_name": "u_vlsit_sfifo_mem (m_vlsit_sfifo_mem)",
+      "function": "Storage of the FIFO: one write port in the write clock domain and one read port in the read clock domain with a registered output. It is a flop array by default or a library SRAM behind a wrapper. The content is not reset; it is consumed only after the write pointer proved that the entry was written. The storage and its read-data register have no hardware-reset input.",
+      "source": "Section 14.2"
+    }
+  ],
+  "connectors": [
+    {
+      "id": "PTR",
+      "src": "W",
+      "src_side": "R",
+      "dst": "R",
+      "dst_side": "L"
+    },
+    {
+      "id": "FLUSH",
+      "src": "W",
+      "src_side": "R",
+      "dst": "R",
+      "dst_side": "L"
+    },
+    {
+      "id": "MWP",
+      "src": "W",
+      "src_side": "B",
+      "dst": "M",
+      "dst_side": "L"
+    },
+    {
+      "id": "MRP",
+      "src": "R",
+      "src_side": "B",
+      "dst": "M",
+      "dst_side": "R"
+    }
+  ],
+  "externals": [
+    {
+      "id": "WRI",
+      "block": "W",
+      "side": "L",
+      "dir": "in",
+      "pos": 20,
+      "text": [
+        "WRI",
+        "i_wr_en, i_wr_data",
+        "i_full_thr",
+        "o_full, o_full_thr",
+        "o_overflow"
+      ]
+    },
+    {
+      "id": "i_rst_n_wr",
+      "block": "W",
+      "side": "B",
+      "dir": "in",
+      "pos": -95,
+      "text": [
+        "i_rst_n_wr"
+      ]
+    },
+    {
+      "id": "SRST",
+      "block": "W",
+      "side": "T",
+      "dir": "in",
+      "pos": -80,
+      "text": [
+        "SRST",
+        "i_rst_n_sw",
+        "o_sw_rst_busy"
+      ]
+    },
+    {
+      "id": "RDI",
+      "block": "R",
+      "side": "R",
+      "dir": "in",
+      "pos": 0,
+      "text": [
+        "RDI",
+        "i_rd_en",
+        "i_empty_thr",
+        "o_rd_data",
+        "o_empty",
+        "o_empty_thr",
+        "o_underflow",
+        "o_rd_blk"
+      ]
+    },
+    {
+      "id": "i_rst_n_rd",
+      "block": "R",
+      "side": "B",
+      "dir": "in",
+      "pos": 95,
+      "text": [
+        "i_rst_n_rd"
+      ]
+    },
+    {
+      "id": "i_clk_wr",
+      "block": "M",
+      "side": "T",
+      "dir": "in",
+      "pos": 0,
+      "text": [
+        "i_clk_wr"
+      ]
+    },
+    {
+      "id": "i_clk_rd",
+      "block": "R",
+      "side": "T",
+      "dir": "in",
+      "pos": 0,
+      "text": [
+        "i_clk_rd"
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "entry": "i_clk_wr",
+      "sinks": [
+        {
+          "id": "CW1",
+          "block": "W",
+          "side": "T",
+          "pos": -15
+        }
+      ]
+    },
+    {
+      "entry": "i_clk_rd",
+      "sinks": [
+        {
+          "id": "CR1",
+          "block": "M",
+          "side": "R",
+          "pos": 24
+        }
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "WRI",
+      "name": "Write interface (CLK-WR)",
+      "category": "handshake (request, flags)",
+      "active": "external writer -> TOP",
+      "signals": "external -> TOP: i_wr_en [level], i_wr_data (PARA_SFIFO_DATA_W), i_full_thr (LPARA_OCC_W, static); TOP -> external: o_full [level], o_full_thr [level], o_overflow [pulse]"
+    },
+    {
+      "id": "RDI",
+      "name": "Read interface (CLK-RD)",
+      "category": "handshake (request, flags, show-ahead data)",
+      "active": "external reader -> TOP",
+      "signals": "external -> TOP: i_rd_en [level], i_empty_thr (LPARA_OCC_W, static); TOP -> external: o_rd_data (PARA_SFIFO_DATA_W), o_empty [level], o_empty_thr [level], o_underflow [pulse], o_rd_blk [level]"
+    },
+    {
+      "id": "SRST",
+      "name": "Software reset (CLK-WR)",
+      "category": "handshake (level request, busy)",
+      "active": "external controller -> TOP",
+      "signals": "external -> TOP: i_rst_n_sw [level, active-low]; TOP -> external: o_sw_rst_busy [level]"
+    },
+    {
+      "id": "PTR",
+      "name": "Pointer exchange between related clocks",
+      "category": "custom (timed paths, no synchronizer)",
+      "active": "Write controller -> read controller, with read-pointer feedback",
+      "signals": "Write -> read: w_wr_ptr (LPARA_PTR_W); read -> write: w_rd_ptr (LPARA_PTR_W)"
+    },
+    {
+      "id": "FLUSH",
+      "name": "Internal software reset handshake",
+      "category": "handshake (request and acknowledgement)",
+      "active": "Write controller -> read controller",
+      "signals": "Write -> read: w_req_wr [level]; read -> write: w_ack_rd [level]"
+    },
+    {
+      "id": "MWP",
+      "name": "Memory write port",
+      "category": "custom (memory port)",
+      "active": "u_vlsit_sfifo_wr -> u_vlsit_sfifo_mem",
+      "signals": "Write controller -> storage: w_mem_wr_en [level], w_mem_wr_addr (LPARA_ADDR_W), w_mem_wr_data (PARA_SFIFO_DATA_W)"
+    },
+    {
+      "id": "MRP",
+      "name": "Memory read port",
+      "category": "custom (memory port)",
+      "active": "u_vlsit_sfifo_rd -> u_vlsit_sfifo_mem",
+      "signals": "Read controller -> storage: w_mem_rd_addr (LPARA_ADDR_W); storage -> read controller: w_mem_rd_data (PARA_SFIFO_DATA_W)"
+    },
+    {
+      "id": "i_rst_n_wr",
+      "name": "Write controller hardware reset",
+      "category": "custom (reset)",
+      "active": "SoC -> u_vlsit_sfifo_wr",
+      "signals": "i_rst_n_wr [active-low reset]; controller only"
+    },
+    {
+      "id": "i_rst_n_rd",
+      "name": "Read controller hardware reset",
+      "category": "custom (reset)",
+      "active": "SoC -> u_vlsit_sfifo_re",
+      "signals": "i_rst_n_rd [active-low reset]; controller only"
+    },
+    {
+      "id": "i_clk_wr",
+      "name": "Write clock distribution",
+      "category": "custom (clock)",
+      "active": "SoC -> u_vlsit_sfifo_wr and u_vlsit_sfifo_mem",
+      "signals": "i_clk_wr [rising edge]; same clock enters controller and storage"
+    },
+    {
+      "id": "i_clk_rd",
+      "name": "Read clock distribution",
+      "category": "custom (clock)",
+      "active": "SoC -> u_vlsit_sfifo_re and u_vlsit_sfifo_mem",
+      "signals": "i_clk_rd [rising edge]; same clock enters controller and storage"
+    }
+  ],
+  "legend_note": "Boundary arrows point from initiators to responders; status and read data return on the same interface. Hardware resets terminate at the controllers. Each clock branches to its controller and the storage.",
+  "library_sha256": "15DFB183E267D2A94F8CAB316E01EB3D2E9D2F9C006DC816790A394F4123506C"
+}
 ```
 
-*Figure 5-1. Block diagram of the synchronous-clock FIFO: write side, read side and storage in the top frame (diagram spec: figures/sfifo_block_diagram.json). The two pointers and the software reset handshake cross between the sides as timed paths without a synchronizer. Source: `figures/sfifo_block_diagram.drawio` (draw.io, VLSIT library, drawn by `vlsit_spec_diagram.py`). The frame is the top module, the blocks are its instances, each connector is one interface with its mnemonic, and the tables in the editable BLOCK_INFORMATION tab describe the blocks and the interfaces.*
+*Figure 5-1. SyncFIFO architecture. The write and read clocks each branch to the corresponding controller and storage. Hardware resets terminate at their controllers. Interface arrows show the initiating side; the editable source lists return signals and direction.. Source: `figures/sfifo_block_diagram.drawio` (draw.io, VLSIT library, drawn by `vlsit_spec_diagram.py`).*
 
 ### 5.3 Transaction and dataflow
 
@@ -243,7 +543,7 @@ The IP has a write side in the write clock domain, a read side in the read clock
 | IF-001 | Custom FIFO write interface (request, data, full and overflow flags, thresholds) | Slave of the writer | Requests in, status out | CLK-WR | Required | All |
 | IF-002 | Custom FIFO read interface (request, show-ahead data, empty and underflow flags, thresholds) | Slave of the reader | Requests in, data and status out | CLK-RD | Required | All |
 | IF-003 | Software reset (request level and busy output) | Slave of the controller | Request in, busy out | CLK-WR | Required | All |
-| IF-004 | Clocks and hardware resets | Receiver | Inputs | CLK-WR, CLK-RD | Required | All |
+| IF-004 | Two clocks and two hardware resets | Receiver | Each clock reaches its controller and the corresponding storage port. Each hardware reset reaches its controller. | CLK-WR, CLK-RD | Required | All |
 
 ### 6.2 Complete port list
 
@@ -364,7 +664,7 @@ Figure 6-1 to Figure 6-3 give the key waveforms of the interface (the full plan 
 | RST-RD | i_rst_n_rd | Active-low | Asynchronous assertion; release synchronous to i_clk_rd, provided outside the IP | All read-domain state: read pointer, empty and empty-threshold flags, underflow pulse, read reset FSM, acknowledge, retiming flops | Synchronous to i_clk_rd | Pointer 0, o_empty 1, o_empty_thr 1, o_underflow 0, FSM RUN, acknowledge 0 |
 | RST-SW | i_rst_n_sw | Active-low request, a level | Not a reset of the flops: a request for the sequence of Section 10.7 | Both pointers and both flag sets, through the handshake | Level 1 after the request | The FIFO is empty at the end of the sequence |
 
-The two hardware resets are asserted together by the reset controller and released synchronously to their own clocks; no operation starts before both are released (REQ-RESET-002). All flip-flops of the IP have an asynchronous reset to 0, except the flag registers whose reset value is 1 (o_empty, o_empty_thr). The memory content is not reset (resetless payload, DEC-016): the read side consumes a word only when o_empty is 0, and o_empty becomes 0 only after the word was written. A hardware reset has priority over a software reset at any time (REQ-SRST-007). The stopped-clock, warm-reset and retention cases are not supported.
+The two hardware resets are asserted together by the reset controller and released synchronously to their own clocks; no operation starts before both are released (REQ-RESET-002). The write and read controllers reset their state asynchronously to 0, with o_empty and o_empty_thr resetting to 1. The storage array or macro and its registered read-data output have no hardware reset (DEC-016): the read side consumes a word only when o_empty is 0, and o_empty becomes 0 only after the word was written. A hardware reset has priority over a software reset at any time (REQ-SRST-007). The stopped-clock, warm-reset and retention cases are not supported.
 
 ### 7.4 Power intent (if applicable)
 
@@ -455,7 +755,7 @@ The data path has no mode: the flags alone decide acceptance. Two small FSMs run
 | OP-004 | i_rd_en = 1, o_empty = 1, no block | Reject the read, change nothing | o_underflow pulse in the next cycle | None |
 | OP-005 | Static i_full_thr and i_empty_thr | Compare the occupancy of the own view with the threshold | o_full_thr and o_empty_thr | Updated at every edge of the own clock |
 | OP-006 | i_rst_n_sw = 0 | Sequence of Section 10.7: block, reset read pointer, reset write pointer, release | FIFO empty, pointers 0, o_sw_rst_busy 0 | A few cycles of the two clocks; see Section 10.7 |
-| OP-007 | i_rst_n_wr = 0 or i_rst_n_rd = 0 | Asynchronous clear of the state of the domain | FIFO empty, reset values of Section 7.3 | Immediate |
+| OP-007 | Assert i_rst_n_wr and i_rst_n_rd together | Asynchronously reset both controllers. Release each reset synchronously to its own clock. | FIFO logically empty. Controller outputs follow section 7.3 and storage retains its prior contents. | Control reset is immediate on assertion. |
 
 ### 10.3 Cycle-level behavior
 
