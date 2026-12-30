@@ -16,7 +16,7 @@ OUT = os.path.dirname(HERE)
 BUILD = os.path.join(HERE, "build")
 
 SVG = os.environ.get("VLSIT_WAVEFORM_SVG",
-                     r"C:\HQuan\102_MyGithub\VLSIT_CODEX_CLAUDE_SKILLS\.claude\skills\vlsit-asic-ip-microspec\scripts\vlsit_waveform_svg.py")
+                     r"../VLSIT_CODEX_CLAUDE_SKILLS/.claude/skills/vlsit-asic-ip-microspec/scripts/vlsit_waveform_svg.py")
 PY = sys.executable
 
 KEYS = ["clk_wr", "clk_rd", "rst_n_wr", "rst_n_rd", "rst_n_sw", "wr_en", "wr_data", "full", "full_thr", "overflow", "busy",
